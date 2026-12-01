@@ -1,0 +1,9 @@
+export function createReferral({api,escape}){
+  const storageKey='ap-house-select-referral';let code='',name='',message='',version=0;
+  function remember(value){code=String(value||'').trim().toLowerCase();try{if(code)sessionStorage.setItem(storageKey,code);else sessionStorage.removeItem(storageKey);}catch{}}
+  async function lookup(value){const current=++version;code=String(value||'').trim().toLowerCase();name='';message='';if(code){try{const partner=await api('/api/referrals/'+encodeURIComponent(code));if(current!==version)return;name=partner.name;remember(partner.code);}catch{if(current!==version)return;message='Código não disponível. Confira a indicação ou deixe o campo vazio.';try{sessionStorage.removeItem(storageKey);}catch{}}}else remember('');const feedback=document.getElementById('referral-feedback');if(feedback)feedback.textContent=name?'Indicação de '+name+'. O valor da hospedagem permanece o mesmo.':message||'Se recebeu um código de uma influenciadora, informe aqui.';}
+  async function init(){let value='';const params=new URLSearchParams(location.search);try{value=params.has('indicacao')?params.get('indicacao'):sessionStorage.getItem(storageKey)||'';}catch{value=params.get('indicacao')||'';}await lookup(value);}
+  function field(){return `<label class="span-2 referral-field">Código de indicação <span class="muted">(opcional)</span><input name="referralCode" value="${escape(code)}" maxlength="40" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="ex.: ana-praia"><small id="referral-feedback">${escape(name?'Indicação de '+name+'. O valor da hospedagem permanece o mesmo.':message||'Se recebeu um código de uma influenciadora, informe aqui.')}</small></label>`;}
+  document.addEventListener('change',e=>{if(e.target.name==='referralCode')lookup(e.target.value);});
+  return {init,field,remember};
+}

@@ -100,3 +100,12 @@ Webhook: POST /api/payments/asaas/webhook, autenticado pelo header asaas-access-
 O hóspede acompanha em /pagamento com capacidade secreta guardada somente na sessão do navegador, sem token na URL. O checkout reserva as noites por 30 minutos. Pagamentos tardios com conflito de disponibilidade são registrados no financeiro e sinalizados para conferência, sem sobrepor outra reserva. O painel atualiza os indicadores a cada 30 segundos quando não há edição em andamento. Devoluções são sincronizadas após efetivadas no provedor; não há disparo automático de reembolsos.
 
 Validação: onze testes de integração locais, com provedor simulado para Pix/cartão, duplicidade, webhook falso, valor divergente, reinício, reembolso e pagamento tardio. A homologação no sandbox real e um teste de ponta a ponta dependem das credenciais da proprietária. Não confundir esses testes simulados com pagamentos reais aprovados.
+
+## Parcerias e comissões — 01/12/2026
+
+- Aba Parcerias no painel autenticado: cadastro, edição e pausa de influenciadoras, dados de contato privados, código imutável e link público `/?indicacao=CODIGO`.
+- Padrão aprovado: 6% do sistema sobre todas as novas reservas e 10% adicionais somente nas indicadas; base de cálculo são as diárias, sem taxa de limpeza. Percentuais globais e individuais configuráveis; o painel também permite escolher a base para futuras reservas.
+- Código de indicação validado no servidor, guardado por aba durante a navegação e confirmado no formulário. A indicação não altera o preço do hóspede. A reserva congela beneficiária, base e percentuais; ajustes posteriores não reescrevem o histórico. Reservas antigas não recebem comissões retroativas.
+- Previsões, valores confirmados proporcionais ao recebimento líquido, saldos a repassar e ajustes após cancelamentos ou devoluções. Pagamentos em conferência não liberam comissões. Demonstrativos da proprietária são anteriores a taxas do gateway e impostos.
+- Registro manual de repasses já efetuados fora da plataforma, com destinatário, data, valor, referência e proteção contra duplicidade/excesso. Não executa transferências nem split financeiro. A conta Asaas da proprietária continua pendente e as cobranças reais seguem desativadas.
+- Quatro novos testes cobrem centavos, privacidade, atribuição, preservação de taxas, persistência, recebimento parcial, repasses concorrentes, devoluções e legado. O teste de cartão com provedor simulado também verifica a confirmação automática das duas comissões após webhook autenticado. Rodar `npm test` e `npm run check`.

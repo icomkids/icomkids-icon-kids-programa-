@@ -22,7 +22,7 @@ async function harness(){const dir=mkdtempSync(join(tmpdir(),'ap-payments-')),fa
   const call=async(path,method='GET',data,headers={})=>{const r=await fetch(base+path,{method,headers:{'Content-Type':'application/json',...(cookie?{Cookie:cookie}:{}),...headers},...(data?{body:JSON.stringify(data)}:{})});return {status:r.status,data:await r.json(),cookie:r.headers.get('set-cookie')?.split(';')[0]};};
   async function listen(){await new Promise(r=>app.server.listen(0,'127.0.0.1',r));base=`http://127.0.0.1:${app.server.address().port}`;cookie=(await call('/api/login','POST',{username:'proprietaria',password:'test-owner-password'})).cookie;}
   await listen();
-  const reserve=async(checkin='2030-06-07',checkout='2030-06-10')=>{const r=await call('/api/reservations','POST',{name:'Teste Pagamento',email:'payment@example.test',phone:'11900000000',accepted:true,checkin,checkout,guests:2,requestKey:randomUUID()});assert.equal(r.status,201);return r.data;};
+  const reserve=async(checkin='2030-06-07',checkout='2030-06-10',referralCode='')=>{const r=await call('/api/reservations','POST',{name:'Teste Pagamento',email:'payment@example.test',phone:'11900000000',accepted:true,checkin,checkout,guests:2,referralCode,requestKey:randomUUID()});assert.equal(r.status,201);return r.data;};
   const notify=async(data,secret=token)=>call('/api/payments/asaas/webhook','POST',data,{'asaas-access-token':secret});
   return {get app(){return app;},fake,call,reserve,notify,restart:async()=>{await app.close();app=createApp({dataDir:dir,demo:true,payments:config,paymentFetch:fake.fetchImpl});await listen();},close:async()=>{await app.close();rmSync(dir,{recursive:true,force:true});}};
 }
@@ -54,10 +54,15 @@ test('Pix checkout, server amount, capability access, authenticated event, autom
 
 test('card confirms a pending reservation without any browser success callback',async()=>{
   const h=await harness();try{
-    const r=await h.reserve();await h.call('/api/checkout','POST',{token:r.guestToken});const checkout=h.fake.checkouts[0];
+    assert.equal((await h.call('/api/owner/influencers','POST',{name:'Parceira de teste',code:'teste-parceira',active:true})).status,201);
+    const r=await h.reserve('2030-06-07','2030-06-10','teste-parceira');await h.call('/api/checkout','POST',{token:r.guestToken});const checkout=h.fake.checkouts[0];
     const payment={id:'pay_'+randomUUID(),checkoutSession:checkout.id,externalReference:checkout.payload.externalReference,status:'CONFIRMED',billingType:'CREDIT_CARD',value:r.total/100,confirmedDate:'2026-11-24'};h.fake.payments.set(payment.id,payment);
     await h.notify({id:'evt_'+randomUUID(),event:'PAYMENT_CONFIRMED',payment:{id:payment.id}});await h.app.payments.drain();
     const status=(await h.call('/api/booking','POST',{token:r.guestToken})).data;assert.equal(status.status,'confirmed');assert.equal(status.paymentStatus,'paid');assert.equal(status.paid,r.total);
+    const commissions=(await h.call('/api/owner')).data.partnerships;
+    assert.equal(commissions.allocations[0].influencer_name,'Parceira de teste');
+    assert.equal(commissions.summary.platformEarned,Math.round(commissions.allocations[0].subtotal*.06));
+    assert.equal(commissions.summary.influencerEarned,Math.round(commissions.allocations[0].subtotal*.10));
   }finally{await h.close();}
 });
 
