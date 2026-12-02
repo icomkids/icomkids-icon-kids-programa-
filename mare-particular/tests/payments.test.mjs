@@ -1,3 +1,4 @@
+import {acceptTestContract} from './contract-fixture.mjs';
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {mkdtempSync,rmSync} from 'node:fs';
@@ -22,7 +23,7 @@ async function harness(){const dir=mkdtempSync(join(tmpdir(),'ap-payments-')),fa
   const call=async(path,method='GET',data,headers={})=>{const r=await fetch(base+path,{method,headers:{'Content-Type':'application/json',...(cookie?{Cookie:cookie}:{}),...headers},...(data?{body:JSON.stringify(data)}:{})});return {status:r.status,data:await r.json(),cookie:r.headers.get('set-cookie')?.split(';')[0]};};
   async function listen(){await new Promise(r=>app.server.listen(0,'127.0.0.1',r));base=`http://127.0.0.1:${app.server.address().port}`;cookie=(await call('/api/login','POST',{username:'proprietaria',password:'test-owner-password'})).cookie;}
   await listen();
-  const reserve=async(checkin='2030-06-07',checkout='2030-06-10',referralCode='')=>{const r=await call('/api/reservations','POST',{name:'Teste Pagamento',email:'payment@example.test',phone:'11900000000',accepted:true,checkin,checkout,guests:2,referralCode,requestKey:randomUUID()});assert.equal(r.status,201);return r.data;};
+  const reserve=async(checkin='2030-06-07',checkout='2030-06-10',referralCode='')=>{const r=await call('/api/reservations','POST',{name:'Teste Pagamento',email:'payment@example.test',phone:'11900000000',accepted:true,checkin,checkout,guests:2,referralCode,requestKey:randomUUID()});assert.equal(r.status,201);await acceptTestContract(base,r.data);return r.data;};
   const notify=async(data,secret=token)=>call('/api/payments/asaas/webhook','POST',data,{'asaas-access-token':secret});
   return {get app(){return app;},fake,call,reserve,notify,restart:async()=>{await app.close();app=createApp({dataDir:dir,demo:true,payments:config,paymentFetch:fake.fetchImpl});await listen();},close:async()=>{await app.close();rmSync(dir,{recursive:true,force:true});}};
 }

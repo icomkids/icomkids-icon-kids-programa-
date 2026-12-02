@@ -1,3 +1,4 @@
+import {acceptTestContract} from './contract-fixture.mjs';
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {mkdtempSync,rmSync} from 'node:fs';
@@ -36,7 +37,7 @@ test('admin prices and money persist; concurrent payments cannot overpay; cancel
     const payload={name:'Teste Admin',email:'admin@example.test',phone:'11900000000',note:'Fictício',accepted:true,checkin:'2030-06-07',checkout:'2030-06-10',guests:3,requestKey:randomUUID()};
     assert.equal((await call('/api/reservations','POST',{...payload,expectedTotal:1},false)).status,409,'changed quote must be reviewed before booking');
     assert.equal((await call('/api/public','GET',null,false)).data.busy.length,0);
-    const reservation=await call('/api/reservations','POST',payload,false);assert.equal(reservation.status,201);assert.equal(reservation.data.total,95000);
+    const reservation=await call('/api/reservations','POST',payload,false);assert.equal(reservation.status,201);assert.equal(reservation.data.total,95000);await acceptTestContract(base,reservation.data);
     owner=(await call('/api/owner')).data;const id=owner.reservations[0].id,paymentPath=`/api/owner/reservations/${id}/payments`;
     const payment={type:'payment',amount:30000,method:'pix',occurred_on:today(),reference:'Teste manual',note:'Sem dinheiro real',requestKey:randomUUID()};
     assert.equal((await call(paymentPath,'POST',payment,false)).status,401);

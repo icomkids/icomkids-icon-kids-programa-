@@ -1,3 +1,4 @@
+import {acceptTestContract} from './contract-fixture.mjs';
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {mkdtempSync,rmSync} from 'node:fs';
@@ -30,7 +31,7 @@ test('concurrent reservation, owner authorization, cancellation, blocking, expir
     const payload={name:'Hóspede Teste',email:'hospede@example.test',phone:'11900000000',note:'teste',accepted:true,checkin:'2030-06-07',checkout:'2030-06-10',guests:2,requestKey:randomUUID()};
     const results=await Promise.all([call('/api/reservations','POST',payload),call('/api/reservations','POST',{...payload,requestKey:randomUUID()})]);
     assert.deepEqual(results.map(r=>r.status).sort(),[201,409]);
-    const first=results[0].status===201?results[0]:results[1];assert.equal(first.data.total,145000);
+    const first=results[0].status===201?results[0]:results[1];await acceptTestContract(base,first.data);assert.equal(first.data.total,145000);
     if(results[0].status===201){const repeat=await call('/api/reservations','POST',payload);assert.equal(repeat.data.code,first.data.code);}
     const publicData=await call('/api/public');assert.equal(JSON.stringify(publicData.data).includes('hospede@example.test'),false);
     let owner=(await call('/api/owner','GET',null,cookie)).data;const id=owner.reservations[0].id;

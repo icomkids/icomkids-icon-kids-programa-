@@ -1,3 +1,4 @@
+import {acceptTestContract} from './contract-fixture.mjs';
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {mkdtempSync,rmSync} from 'node:fs';
@@ -20,7 +21,7 @@ async function fixture(){const dir=mkdtempSync(join(tmpdir(),'ap-partners-'));le
   async function listen(){await new Promise(r=>app.server.listen(0,'127.0.0.1',r));base=`http://127.0.0.1:${app.server.address().port}`;cookie=(await call('/api/login','POST',{username:'proprietaria',password:'test-owner-password'},false)).cookie;}
   await listen();await call('/api/owner/settings','PATCH',{...defaults,weekday:50000,weekend:50000});
   const payload=(code='',start='2030-06-07',end='2030-06-09')=>({name:'Hospede Parceira',email:'guest@example.test',phone:'11900000000',note:'Teste ficticio',accepted:true,checkin:start,checkout:end,guests:2,requestKey:randomUUID(),referralCode:code});
-  return {call,payload,get app(){return app;},restart:async()=>{await app.close();app=createApp({dataDir:dir,demo:true});await listen();},close:async()=>{await app.close();rmSync(dir,{recursive:true,force:true});}};
+  return {call,payload,get base(){return base;},get app(){return app;},restart:async()=>{await app.close();app=createApp({dataDir:dir,demo:true});await listen();},close:async()=>{await app.close();rmSync(dir,{recursive:true,force:true});}};
 }
 const partner={name:'Ana Praia',code:'ana-praia',instagram:'@ana.praia',email:'ana@example.test',phone:'11900000000',notes:'Contato privado',active:true,rate_override:null};
 
@@ -55,7 +56,7 @@ test('private partner management, public referral safety, immutable snapshots an
 
 test('commission follows partial receipts, rejects unpaid and duplicate payouts, and retains adjustments after cancellation/refund',async()=>{
   const f=await fixture();try{
-    await f.call('/api/owner/influencers','POST',partner);const reservation=await f.call('/api/reservations','POST',f.payload('ana-praia'),false);const id=reservation.data.guestToken.split('.')[0];
+    await f.call('/api/owner/influencers','POST',partner);const reservation=await f.call('/api/reservations','POST',f.payload('ana-praia'),false);const id=reservation.data.guestToken.split('.')[0];await acceptTestContract(f.base,reservation.data);
     const payout={reservation_id:id,beneficiary:'influencer',amount:2000,paid_on:today(),reference:'Transferencia de teste',note:'Registro ficticio',requestKey:randomUUID()};
     assert.equal((await f.call('/api/owner/commission-payouts','POST',payout)).status,409);
     await f.call(`/api/owner/reservations/${id}`,'PATCH',{status:'confirmed'});
@@ -78,7 +79,7 @@ test('legacy reservations are not retroactively assigned commissions; review pre
     const r=await f.call('/api/reservations','POST',f.payload(),false),id=r.data.guestToken.split('.')[0];
     f.app.db.prepare('DELETE FROM reservation_commissions WHERE reservation_id=?').run(id);
     let d=(await f.call('/api/owner')).data.partnerships;assert.equal(d.legacyReservations,1);assert.equal(d.allocations.length,0);
-    const next=await f.call('/api/reservations','POST',f.payload('','2030-07-05','2030-07-07'),false),nextId=next.data.guestToken.split('.')[0];
+    const next=await f.call('/api/reservations','POST',f.payload('','2030-07-05','2030-07-07'),false),nextId=next.data.guestToken.split('.')[0];await acceptTestContract(f.base,next.data);
     await f.call(`/api/owner/reservations/${nextId}`,'PATCH',{status:'confirmed'});
     await f.call(`/api/owner/reservations/${nextId}/payments`,'POST',{type:'payment',amount:115000,method:'pix',occurred_on:today(),requestKey:randomUUID()});
     f.app.db.prepare("INSERT INTO checkout_orders(id,reservation_id,amount,status,mode,expires_at,created_at,review) VALUES(?,?,?,'review','sandbox',?,?,?)").run(randomUUID(),nextId,115000,new Date().toISOString(),new Date().toISOString(),'Conferencia de teste');

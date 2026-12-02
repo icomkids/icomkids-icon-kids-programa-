@@ -10,6 +10,7 @@ import { createAuth } from './auth.mjs';
 import { createGuestAccess } from './guest-access.mjs';
 import { createPayments } from './payments.mjs';
 import { createPartnerships, normalizeReferral } from './partnerships.mjs';
+import { createContracts } from './contracts.mjs';
 
 export function createApp(options={}) {
   const demo=options.demo ?? process.env.DEMO_MODE!=='false';
@@ -40,10 +41,11 @@ export function createApp(options={}) {
   const paymentConfig=options.payments||{enabled:process.env.AP_PAYMENTS_ENABLED==='true',mode:process.env.AP_ASAAS_MODE,apiKey:process.env.AP_ASAAS_API_KEY,webhookToken:process.env.AP_ASAAS_WEBHOOK_TOKEN,publicUrl:process.env.AP_PUBLIC_URL};
   const payments=createPayments({db,transaction,audit,fetchImpl:options.paymentFetch||fetch,config:{...paymentConfig,enabled:paymentConfig.enabled===true&&(!demo||paymentConfig.mode==='sandbox')}});
   const partnerships=createPartnerships({db,transaction,audit});
+  const contracts=createContracts({db,transaction,audit,config,demo});
   function expire(){transaction(()=>{const ids=db.prepare("SELECT id FROM reservations WHERE status='pending' AND expires_at<?").all(new Date().toISOString());for(const {id} of ids){db.prepare('DELETE FROM occupancy WHERE reservation_id=?').run(id);db.prepare("UPDATE reservations SET status='expired' WHERE id=?").run(id);audit('reservation.expired',id);}});}
   const owner=req=>auth.owner(req);
   const send=(res,status,value)=>{res.writeHead(status,{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store'});res.end(JSON.stringify(value));};
-  async function body(req){let raw='';for await(const chunk of req){raw+=chunk;if(Buffer.byteLength(raw)>20000)throw new AppError('Solicitação muito grande.',413);}try{return JSON.parse(raw||'{}');}catch{throw new AppError('Solicitação inválida.');}}
+  async function body(req){let raw='';for await(const chunk of req){raw+=chunk;if(Buffer.byteLength(raw)>50000)throw new AppError('Solicitação muito grande.',413);}try{return JSON.parse(raw||'{}');}catch{throw new AppError('Solicitação inválida.');}}
   function rate(req,key,max){const id=`${req.socket.remoteAddress}:${key}`,now=Date.now();if(rates.size>5000)for(const [k,v]of rates)if(v.until<now)rates.delete(k);const current=rates.get(id);if(!current||current.until<now){rates.set(id,{count:1,until:now+600000});return;}if(++current.count>max)throw new AppError('Muitas tentativas. Aguarde alguns minutos.',429);}
   function cookie(res,value,age=28800){res.setHeader('Set-Cookie',`ap_owner=${value}; HttpOnly; SameSite=Strict; Path=/; Max-Age=${age}${process.env.SECURE_COOKIES==='true'?'; Secure':''}`);}
   const server=http.createServer(async(req,res)=>{
@@ -69,15 +71,22 @@ export function createApp(options={}) {
           if(existing){if(existing.email!==guest.email||existing.checkin!==input.checkin||existing.checkout!==input.checkout||existing.guests!==Number(input.guests)||normalizeReferral(input.referralCode)!==partnerships.capturedCode(existing.id))throw new AppError('Solicitação já utilizada. Atualize a página.',409);return existing;}
           const cfg=config(),q=quote(input,cfg,busy(),pricingRules()),id=randomUUID(),code=`MP-${randomBytes(4).toString('hex').toUpperCase()}`,created=new Date().toISOString(),expires=new Date(Date.now()+(payments.enabled?1800000:86400000)).toISOString();
           if(input.expectedTotal!==undefined&&(!Number.isSafeInteger(input.expectedTotal)||input.expectedTotal!==q.total))throw new AppError('O valor deste período mudou. Consulte novamente e confira o novo total antes de solicitar a reserva.',409);
-          db.prepare('INSERT INTO reservations VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)').run(id,code,guest.name,guest.email,guest.phone,guest.note,q.checkin,q.checkout,q.guests,q.nights,q.subtotal,q.cleaning,q.total,'pending',created,expires,JSON.stringify({rules:cfg.rules,cancellation:cfg.cancellation,quote:q,acceptedAt:created,demo}),input.requestKey);
+          db.prepare('INSERT INTO reservations VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)').run(id,code,guest.name,guest.email,guest.phone,guest.note,q.checkin,q.checkout,q.guests,q.nights,q.subtotal,q.cleaning,q.total,'pending',created,expires,JSON.stringify({rules:cfg.rules,cancellation:cfg.cancellation,quote:q,acceptedAt:created,demo,contractRequired:true,contractTerms:{checkinTime:cfg.checkinTime,checkoutTime:cfg.checkoutTime,capacity:cfg.guests}}),input.requestKey);
           for(const day of q.items.map(x=>x.day))db.prepare('INSERT INTO occupancy(day,reservation_id) VALUES(?,?)').run(day,id);
           partnerships.capture({id,subtotal:q.subtotal,total:q.total},input.referralCode);
           audit('reservation.requested',id);return db.prepare('SELECT * FROM reservations WHERE id=?').get(id);
         });
         return send(res,201,{code:result.code,status:result.status,checkin:result.checkin,checkout:result.checkout,total:result.total,expiresAt:result.expires_at,guestToken:guestAccess.token(result),paymentsEnabled:payments.enabled,demo,message:payments.enabled?'Reserva iniciada. Conclua o pagamento para confirmar suas datas.':'Solicitação registrada. A confirmação depende da aprovação da proprietária. Nenhuma cobrança foi realizada.'});
       }
-      if(path==='/api/booking'&&req.method==='POST'){rate(req,'booking-status',100);expire();const input=await body(req),r=guestAccess.read(input.token);return send(res,200,payments.publicStatus(r.id));}
-      if(path==='/api/checkout'&&req.method==='POST'){rate(req,'checkout',30);expire();const input=await body(req),r=guestAccess.read(input.token);return send(res,200,await payments.checkout(r.id));}
+      if(path==='/api/booking'&&req.method==='POST'){rate(req,'booking-status',100);expire();const input=await body(req),r=guestAccess.read(input.token);return send(res,200,{...payments.publicStatus(r.id),contract:contracts.status(r.id)});}
+      if(path.startsWith('/api/booking/contract')&&req.method==='POST'){
+        rate(req,'contract',100);expire();const input=await body(req),r=guestAccess.read(input.token);
+        if(path==='/api/booking/contract')return send(res,200,contracts.view(r));
+        if(path==='/api/booking/contract/prepare')return send(res,200,contracts.prepare(r,input));
+        if(path==='/api/booking/contract/accept')return send(res,200,contracts.accept(r,input,req));
+        if(path==='/api/booking/contract/download')return send(res,200,contracts.download(r));
+      }
+      if(path==='/api/checkout'&&req.method==='POST'){rate(req,'checkout',30);expire();const input=await body(req),r=guestAccess.read(input.token);contracts.assertAccepted(r.id);return send(res,200,await payments.checkout(r.id));}
       if(path==='/api/payments/asaas/webhook'&&req.method==='POST'){return send(res,200,payments.accept(req.headers,await body(req)));}
       if(path==='/api/auth/setup'&&req.method==='POST'){rate(req,'setup',10);auth.setup(await body(req),String(req.headers.authorization||'').replace(/^Bearer /,''));audit('owner.created');return send(res,201,{ok:true});}
       if(path==='/api/auth/session'&&req.method==='GET'){const account=auth.session(req);return send(res,200,{authenticated:Boolean(account),mustChange:Boolean(account?.must_change),username:account?.username||null});}
@@ -88,8 +97,11 @@ export function createApp(options={}) {
         owner(req);expire();
         if(path==='/api/owner'&&req.method==='GET'){
           const entries=paymentEntries(),reservations=db.prepare('SELECT * FROM reservations ORDER BY created_at DESC').all().map(({snapshot,request_key,...r})=>({...r,payment:paymentState(r,entries)})),paymentReviews=db.prepare("SELECT reservation_id,review FROM checkout_orders WHERE status='review'").all();
-          return send(res,200,{config:config(),reservations,payments:entries.map(({request_key,...e})=>e),pricingRules:pricingRules(),blocks:db.prepare('SELECT * FROM blocks ORDER BY start').all(),busy:busy(),audit:db.prepare('SELECT * FROM audit ORDER BY id DESC LIMIT 50').all(),paymentIntegration:payments.metadata(),paymentReviews,partnerships:partnerships.view(reservations,entries,paymentReviews),demo});
+          return send(res,200,{config:config(),reservations,payments:entries.map(({request_key,...e})=>e),pricingRules:pricingRules(),blocks:db.prepare('SELECT * FROM blocks ORDER BY start').all(),busy:busy(),audit:db.prepare('SELECT * FROM audit ORDER BY id DESC LIMIT 50').all(),paymentIntegration:payments.metadata(),paymentReviews,partnerships:partnerships.view(reservations,entries,paymentReviews),contracts:{model:contracts.model(),ready:contracts.ready(contracts.model()),rows:contracts.ownerRows()},demo});
         }
+        if(path==='/api/owner/contract-model'&&req.method==='PATCH')return send(res,200,{model:contracts.save(await body(req))});
+        const contractMatch=path.match(/^\/api\/owner\/reservations\/([a-f0-9-]{36})\/contract$/);
+        if(contractMatch&&req.method==='POST'){const r=db.prepare('SELECT * FROM reservations WHERE id=?').get(contractMatch[1]);if(!r)throw new AppError('Reserva não encontrada.',404);const input=await body(req);return send(res,200,input.download?contracts.download(r):contracts.view(r));}
         if(path==='/api/owner/commission-settings'&&req.method==='PATCH')return send(res,200,{settings:partnerships.saveSettings(await body(req))});
         if(path==='/api/owner/influencers'&&req.method==='POST')return send(res,201,{influencer:partnerships.savePartner(await body(req))});
         const influencerPath=path.match(/^\/api\/owner\/influencers\/([a-f0-9-]{36})$/);
@@ -124,7 +136,7 @@ export function createApp(options={}) {
         const match=path.match(/^\/api\/owner\/reservations\/([a-f0-9-]{36})$/);
         if(match&&req.method==='PATCH'){
           const input=await body(req);if(!['confirmed','cancelled'].includes(input.status))throw new AppError('Situação inválida.');
-          transaction(()=>{const r=db.prepare('SELECT * FROM reservations WHERE id=?').get(match[1]);if(!r)throw new AppError('Reserva não encontrada.',404);if(!['pending','confirmed'].includes(r.status))throw new AppError('Esta reserva já foi encerrada.',409);if(input.status==='cancelled')db.prepare('DELETE FROM occupancy WHERE reservation_id=?').run(r.id);db.prepare('UPDATE reservations SET status=?, expires_at=NULL WHERE id=?').run(input.status,r.id);audit(`reservation.${input.status}`,r.id);});
+          transaction(()=>{const r=db.prepare('SELECT * FROM reservations WHERE id=?').get(match[1]);if(!r)throw new AppError('Reserva não encontrada.',404);if(!['pending','confirmed'].includes(r.status))throw new AppError('Esta reserva já foi encerrada.',409);if(input.status==='confirmed'&&JSON.parse(r.snapshot).contractRequired)contracts.assertAccepted(r.id);if(input.status==='cancelled')db.prepare('DELETE FROM occupancy WHERE reservation_id=?').run(r.id);db.prepare('UPDATE reservations SET status=?, expires_at=NULL WHERE id=?').run(input.status,r.id);audit(`reservation.${input.status}`,r.id);});
           return send(res,200,{ok:true});
         }
         if(path==='/api/owner/blocks'&&req.method==='POST'){
