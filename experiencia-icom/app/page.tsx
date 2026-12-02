@@ -1,2 +1,3 @@
-import Survey from '@/components/Survey';
-export default function Home(){return <Survey/>}
+import {redirect} from 'next/navigation';
+import {appPath} from '@/lib/paths';
+export default function Home(){redirect(appPath('/admin/experiencia'))}
