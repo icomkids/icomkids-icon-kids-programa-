@@ -1,10 +1,10 @@
 export const photos = [
   {
-    "file": "apartamento/area-externa-principal.webp",
-    "group": "Área externa",
-    "alt": "Área externa com rede, mesa de madeira, plantas e churrasqueira",
+    "file": "apartamento/sala-jantar-pendentes.webp",
+    "group": "Sala e jantar",
+    "alt": "Sala de jantar com mesa de madeira e luminárias de fibra natural",
     "width": 1600,
-    "height": 900
+    "height": 856
   },
   {
     "file": "apartamento/sala-acesso-area-externa.webp",
@@ -42,11 +42,11 @@ export const photos = [
     "height": 713
   },
   {
-    "file": "apartamento/sala-jantar-pendentes.webp",
-    "group": "Sala e jantar",
-    "alt": "Sala de jantar com mesa de madeira e luminárias de fibra natural",
+    "file": "apartamento/area-externa-principal.webp",
+    "group": "Área externa",
+    "alt": "Área externa com rede, mesa de madeira, plantas e churrasqueira",
     "width": 1600,
-    "height": 856
+    "height": 900
   },
   {
     "file": "apartamento/sala-sofa-jantar.webp",
