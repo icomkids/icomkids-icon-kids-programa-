@@ -11,6 +11,7 @@ import { createGuestAccess } from './guest-access.mjs';
 import { createPayments } from './payments.mjs';
 import { createPartnerships, normalizeReferral } from './partnerships.mjs';
 import { createContracts } from './contracts.mjs';
+import { createCustomerAccess } from './customer-access.mjs';
 
 export function createApp(options={}) {
   const demo=options.demo ?? process.env.DEMO_MODE!=='false';
@@ -38,6 +39,7 @@ export function createApp(options={}) {
   const audit=(action,id='')=>db.prepare('INSERT INTO audit(action,record_id,created_at) VALUES(?,?,?)').run(action,id,new Date().toISOString());
   function transaction(fn){db.exec('BEGIN IMMEDIATE');try{const value=fn();db.exec('COMMIT');return value;}catch(e){db.exec('ROLLBACK');throw e;}}
   const guestAccess=createGuestAccess(db);
+  const customers=createCustomerAccess({db,guestAccess,transaction});
   const paymentConfig=options.payments||{enabled:process.env.AP_PAYMENTS_ENABLED==='true',mode:process.env.AP_ASAAS_MODE,apiKey:process.env.AP_ASAAS_API_KEY,webhookToken:process.env.AP_ASAAS_WEBHOOK_TOKEN,publicUrl:process.env.AP_PUBLIC_URL};
   const payments=createPayments({db,transaction,audit,fetchImpl:options.paymentFetch||fetch,config:{...paymentConfig,enabled:paymentConfig.enabled===true&&(!demo||paymentConfig.mode==='sandbox')}});
   const partnerships=createPartnerships({db,transaction,audit});
@@ -77,6 +79,15 @@ export function createApp(options={}) {
           audit('reservation.requested',id);return db.prepare('SELECT * FROM reservations WHERE id=?').get(id);
         });
         return send(res,201,{code:result.code,status:result.status,checkin:result.checkin,checkout:result.checkout,total:result.total,expiresAt:result.expires_at,guestToken:guestAccess.token(result),paymentsEnabled:payments.enabled,demo,message:payments.enabled?'Reserva iniciada. Conclua o pagamento para confirmar suas datas.':'Solicitação registrada. A confirmação depende da aprovação da proprietária. Nenhuma cobrança foi realizada.'});
+      }
+      if(path.startsWith('/api/customer/')){
+        const customerCookie=(value,age=28800)=>res.setHeader('Set-Cookie',`ap_guest=${value}; HttpOnly; SameSite=Strict; Path=/; Max-Age=${age}${process.env.SECURE_COOKIES==='true'?'; Secure':''}`);
+        if(path==='/api/customer/session'&&req.method==='GET'){rate(req,'customer-session',100);expire();const r=customers.session(req);return send(res,200,r?{authenticated:true,...payments.publicStatus(r.id),guestToken:guestAccess.token(r)}:{authenticated:false});}
+        if(path==='/api/customer/access'&&req.method==='POST'){rate(req,'customer-access',100);const r=guestAccess.read((await body(req)).token);return send(res,200,{code:r.code,configured:customers.configured(r.id)});}
+        if(path==='/api/customer/register'&&req.method==='POST'){rate(req,'customer-register',10);const result=customers.register(await body(req));customerCookie(result.token);audit('customer.access_created');return send(res,201,{ok:true,code:result.code});}
+        if(path==='/api/customer/login'&&req.method==='POST'){rate(req,'customer-login',12);const result=customers.login(await body(req));customerCookie(result.token);return send(res,200,{ok:true});}
+        if(path==='/api/customer/logout'&&req.method==='POST'){customers.logout(req);customerCookie('',0);return send(res,200,{ok:true});}
+        throw new AppError('Recurso não encontrado.',404);
       }
       if(path==='/api/booking'&&req.method==='POST'){rate(req,'booking-status',100);expire();const input=await body(req),r=guestAccess.read(input.token);return send(res,200,{...payments.publicStatus(r.id),contract:contracts.status(r.id)});}
       if(path.startsWith('/api/booking/contract')&&req.method==='POST'){
@@ -150,7 +161,7 @@ export function createApp(options={}) {
       }
       if(path.startsWith('/api/'))throw new AppError('Recurso não encontrado.',404);
       let decoded;try{decoded=decodeURIComponent(path);}catch{throw new AppError('Endereço inválido.');}
-      const page=['/','/reservar','/proprietaria','/administrador','/pagamento'].includes(decoded)?'/index.html':decoded;
+      const page=['/','/reservar','/proprietaria','/administrador','/pagamento','/minha-reserva'].includes(decoded)?'/index.html':decoded;
       const file=resolve(publicDir,`.${page}`);
       if(!file.startsWith(`${publicDir}${sep}`)||!existsSync(file))throw new AppError('Página não encontrada.',404);
       const mime={'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8','.svg':'image/svg+xml','.jpg':'image/jpeg','.webp':'image/webp','.png':'image/png'}[extname(file)];

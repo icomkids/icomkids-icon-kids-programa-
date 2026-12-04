@@ -9,7 +9,7 @@
   "scripts": {
     "start": "node server.mjs",
     "dev": "node server.mjs",
-    "test": "node --test --test-isolation=none tests/reservations.test.mjs tests/admin.test.mjs tests/auth.test.mjs tests/payments.test.mjs tests/partnerships.test.mjs tests/contracts.test.mjs",
-    "check": "node --check server.mjs && node --check auth.mjs && node --check guest-access.mjs && node --check payments.mjs && node --check admin-domain.mjs && node --check public/app.js && node --check public/admin.js && node --check public/checkout.js && node --check partnerships.mjs && node --check public/partners.js && node --check public/referral.js && node --check contracts.mjs && node --check contract-pdf.mjs && node --check contract-template.mjs && node --check public/contracts.js && node --check public/owner-contracts.js"
+    "test": "node --test --test-isolation=none tests/reservations.test.mjs tests/admin.test.mjs tests/auth.test.mjs tests/payments.test.mjs tests/partnerships.test.mjs tests/contracts.test.mjs tests/customer.test.mjs",
+    "check": "node --check customer-access.mjs && node --check public/customer.js && node --check server.mjs && node --check auth.mjs && node --check guest-access.mjs && node --check payments.mjs && node --check admin-domain.mjs && node --check public/app.js && node --check public/admin.js && node --check public/checkout.js && node --check partnerships.mjs && node --check public/partners.js && node --check public/referral.js && node --check contracts.mjs && node --check contract-pdf.mjs && node --check contract-template.mjs && node --check public/contracts.js && node --check public/owner-contracts.js"
   }
 }
