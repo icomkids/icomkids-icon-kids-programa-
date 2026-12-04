@@ -102,6 +102,8 @@ export function createApp(options={}) {
       if(path==='/api/auth/setup'&&req.method==='POST'){rate(req,'setup',10);auth.setup(await body(req),String(req.headers.authorization||'').replace(/^Bearer /,''));audit('owner.created');return send(res,201,{ok:true});}
       if(path==='/api/auth/session'&&req.method==='GET'){const account=auth.session(req);return send(res,200,{authenticated:Boolean(account),mustChange:Boolean(account?.must_change),username:account?.username||null});}
       if(path==='/api/login'&&req.method==='POST'){rate(req,'login',12);const result=auth.login(await body(req));cookie(res,result.token);return send(res,200,{ok:true,mustChange:result.mustChange});}
+      if(path==='/api/auth/recovery'&&req.method==='POST'){rate(req,'owner-recovery-check',15);await body(req);return send(res,200,auth.recoveryDetails(String(req.headers.authorization||'').replace(/^Bearer /,'')));}
+      if(path==='/api/auth/recovery/complete'&&req.method==='POST'){rate(req,'owner-recovery-complete',10);const value=auth.recover(await body(req),String(req.headers.authorization||'').replace(/^Bearer /,''));cookie(res,value);audit('owner.password_recovered');return send(res,200,{ok:true});}
       if(path==='/api/auth/password'&&req.method==='POST'){rate(req,'password',10);const value=auth.change(req,await body(req));cookie(res,value);audit('owner.password_changed');return send(res,200,{ok:true});}
       if(path==='/api/logout'&&req.method==='POST'){auth.logout(req);cookie(res,'',0);return send(res,200,{ok:true});}
       if(path.startsWith('/api/owner')){

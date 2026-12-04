@@ -1,0 +1,41 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {mkdtempSync,rmSync} from 'node:fs';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
+import {randomBytes,createHash,randomUUID} from 'node:crypto';
+import {createApp} from '../server.mjs';
+import {prepareOwnerRecovery} from '../auth.mjs';
+const newToken=()=>randomBytes(32).toString('base64url');
+const sha=v=>createHash('sha256').update(v).digest('hex');
+test('owner recovery requires a private, expiring, single-use token; retains reservations and revokes old sessions',async()=>{
+  const dir=mkdtempSync(join(tmpdir(),'ap-recovery-'));let app=createApp({dataDir:dir,demo:true,password:'previous-owner-password'}),base;
+  const listen=async()=>{await new Promise(r=>app.server.listen(0,'127.0.0.1',r));base=`http://127.0.0.1:${app.server.address().port}`;};await listen();
+  const call=async(path,data={},token=null,cookie=null,extra={})=>{const r=await fetch(base+path,{method:path==='/api/owner'?'GET':'POST',headers:{'Content-Type':'application/json',...(token?{Authorization:'Bearer '+token}:{}),...(cookie?{Cookie:cookie}:{}),...extra},...(path==='/api/owner'?{}:{body:JSON.stringify(data)})});return {status:r.status,data:await r.json(),cookie:r.headers.get('set-cookie')?.split(';')[0]};};
+  try{
+    const old=(await call('/api/login',{username:'proprietaria',password:'previous-owner-password'})).cookie;
+    await call('/api/reservations',{name:'Reserva Preservada',email:'preservada@example.test',phone:'11900000000',checkin:'2030-06-07',checkout:'2030-06-09',guests:2,accepted:true,requestKey:randomUUID()});
+    const before=JSON.stringify(app.db.prepare('SELECT * FROM reservations').all());
+    assert.equal((await call('/api/auth/recovery')).status,401);
+    const token=newToken();prepareOwnerRecovery(app.db,sha(token));
+    assert.equal((await call('/api/auth/recovery',{},newToken())).status,401);
+    assert.equal((await call('/api/auth/recovery',{},token)).data.username,'proprietaria');
+    assert.equal((await call('/api/login',{username:'proprietaria',password:'previous-owner-password'})).status,200,'preparing recovery does not reset the password');
+    assert.equal(JSON.stringify(app.db.prepare('SELECT * FROM owner_recovery').all()).includes(token),false);
+    assert.equal((await call('/api/auth/recovery/complete',{newPassword:'short'},token)).status,400);
+    assert.equal((await call('/api/auth/recovery/complete',{newPassword:'replacement-owner-password'},newToken())).status,401);
+    assert.equal((await call('/api/auth/recovery/complete',{newPassword:'replacement-owner-password'},token,null,{Origin:'https://other.example'})).status,403);
+    app.db.prepare('UPDATE owner_recovery SET expires_at=0').run();assert.equal((await call('/api/auth/recovery',{},token)).status,401);
+    prepareOwnerRecovery(app.db,sha(token));const replacement=newToken();prepareOwnerRecovery(app.db,sha(replacement));assert.equal((await call('/api/auth/recovery',{},token)).status,401);
+    await app.close();app=createApp({dataDir:dir,demo:true});await listen();assert.equal((await call('/api/auth/recovery',{},replacement)).status,200,'recovery survives deployment/restart');
+    const results=await Promise.all([1,2].map(()=>call('/api/auth/recovery/complete',{newPassword:'replacement-owner-password'},replacement)));assert.deepEqual(results.map(r=>r.status).sort(),[200,401]);
+    const recovered=results.find(r=>r.status===200);assert.equal((await call('/api/owner',{},null,recovered.cookie)).status,200);
+    assert.equal((await call('/api/owner',{},null,old)).status,401);
+    assert.equal((await call('/api/login',{username:'proprietaria',password:'previous-owner-password'})).status,401);
+    assert.equal((await call('/api/login',{username:'proprietaria',password:'replacement-owner-password'})).status,200);
+    assert.equal((await call('/api/auth/recovery',{},replacement)).status,401);
+    assert.equal(JSON.stringify(app.db.prepare('SELECT * FROM reservations').all()),before);
+    assert.equal(JSON.stringify(app.db.prepare('SELECT * FROM owner_account').all()).includes('replacement-owner-password'),false);
+    const pending=newToken();prepareOwnerRecovery(app.db,sha(pending));assert.equal((await call('/api/auth/password',{currentPassword:'replacement-owner-password',newPassword:'another-owner-password'},null,recovered.cookie)).status,200);assert.equal((await call('/api/auth/recovery',{},pending)).status,401,'ordinary password change also revokes recovery');
+  }finally{await app.close();rmSync(dir,{recursive:true,force:true});}
+});

@@ -1,6 +1,7 @@
 import { createReferral } from './referral.js?v=20261201-partners';
 import { createGuestCheckout } from './checkout.js?v=20261204-customer';
 import { createCustomerArea } from './customer.js?v=20261204-customer';
+import { createOwnerRecovery } from './owner-recovery.js?v=20261204-recovery';
 import { createAdmin } from './admin.js?v=20261202-contract';
 import { photos } from './photos.js?v=20261202-cover';
 const $=s=>document.querySelector(s), root=$('#app'), modalRoot=$('#modal-root');
@@ -19,6 +20,7 @@ const tag=s=>`<span class="tag ${s}">${statusLabels[s]||escape(s)}</span>`;
 let state={config:{},busy:[],demo:true,checkin:'',checkout:'',guests:2,quote:null,quoteError:'',owner:null,tab:'overview',filter:'all',search:'',month:new Date(`${localToday().slice(0,7)}-01T12:00:00Z`),requestKey:crypto.randomUUID(),quoteVersion:0};
 const referral=createReferral({api,escape});
 const guestCheckout=createGuestCheckout({api,root,brand,escape,moneyExact,fmt,toast});
+const ownerRecovery=createOwnerRecovery({root,brand,escape});
 const customerArea=createCustomerArea({api,root,brand,escape,moneyExact,fmt,toast,booking:guestCheckout.saved,remember:guestCheckout.remember,forget:guestCheckout.forget});
 let previousFocus=null,toastTimer;
 async function api(path,method='GET',data){const res=await fetch(path,{method,headers:method==='GET'?{}:{'Content-Type':'application/json'},...(data?{body:JSON.stringify(data)}:{})});const json=await res.json();if(!res.ok){const error=new Error(json.error||'Não foi possível concluir.');error.status=res.status;error.code=json.code;throw error;}return json;}
@@ -72,4 +74,4 @@ document.addEventListener('submit',async e=>{const form=e.target;if(form.id.star
   if(form.id==='password-form'){if(form.elements.newPassword.value!==form.elements.confirmation.value)throw new Error('A confirmação da nova senha não coincide.');await api('/api/auth/password','POST',{currentPassword:form.elements.currentPassword.value,newPassword:form.elements.newPassword.value});form.reset();await enterOwner();toast('Sua senha pessoal foi salva.');}
 }catch(error){formError(form,error);if(error.status===409){await refreshPublic();syncDates();await updateQuote();}}finally{if(button?.isConnected)button.disabled=false;}});
 document.addEventListener('keydown',e=>{const dialog=$('[role=dialog]');if(!dialog)return;if(e.key==='Escape')return closeModal();if(e.key==='Tab'){const focusable=[...dialog.querySelectorAll('button,a,input,select,textarea,summary')].filter(x=>!x.disabled&&x.getClientRects().length);const first=focusable[0],last=focusable.at(-1);if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}}});
-try{await refreshPublic();if(location.pathname==='/pagamento')await guestCheckout.refresh();else if(location.pathname==='/minha-reserva')await customerArea.refresh();else if(['/proprietaria','/administrador'].includes(location.pathname))await enterOwner();else{await referral.init();renderPublic();if(location.hash)setTimeout(()=>document.getElementById(location.hash.slice(1))?.scrollIntoView(),100);}}catch(error){root.innerHTML=`<main class="wrap" id="main"><h1>Vamos tentar de novo?</h1><p class="error-box">${escape(error.message)}</p><a class="btn" href="/">Atualizar página</a></main>`;}
+try{await refreshPublic();if(location.pathname==='/pagamento')await guestCheckout.refresh();else if(location.pathname==='/minha-reserva')await customerArea.refresh();else if(['/proprietaria','/administrador'].includes(location.pathname)){if(ownerRecovery.pending())await ownerRecovery.init();else await enterOwner();}else{await referral.init();renderPublic();if(location.hash)setTimeout(()=>document.getElementById(location.hash.slice(1))?.scrollIntoView(),100);}}catch(error){root.innerHTML=`<main class="wrap" id="main"><h1>Vamos tentar de novo?</h1><p class="error-box">${escape(error.message)}</p><a class="btn" href="/">Atualizar página</a></main>`;}
