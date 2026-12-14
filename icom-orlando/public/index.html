@@ -1,0 +1,874 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<style>html,body,*{touch-action:manipulation}</style><!-- D491: sem zoom de dois toques, pinça continua -->
+<title>Icom Orlando | Aluguel de carros em Orlando, nos aeroportos MCO e Sanford</title>
+<meta name="description" content="Aqui você não aluga categoria, aluga o carro que quer dirigir. Aluguel de carros em Orlando, com retirada nos aeroportos MCO e Sanford. Aceitamos CNH brasileira. Reserve pelo WhatsApp.">
+<link rel="canonical" href="https://icomorlando.com/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Icom Orlando | O carro que você escolhe é o carro que você dirige">
+<meta property="og:description" content="Aluguel de carros em Orlando, nos aeroportos MCO e Sanford, sem “ou similar”. Aceitamos CNH brasileira. Reserve pelo WhatsApp.">
+<meta property="og:url" content="https://icomorlando.com/">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Icom Orlando">
+<meta property="og:image" content="https://icomorlando.com/assets/logo-icom-orlando.png">
+<meta property="og:image:secure_url" content="https://icomorlando.com/assets/logo-icom-orlando.png">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1774">
+<meta property="og:image:height" content="887">
+<meta property="og:image:alt" content="Icom Orlando: você não aluga categoria, aluga o carro que quer dirigir.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://icomorlando.com/assets/logo-icom-orlando.png">
+<meta name="theme-color" content="#061126">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/NeueMontreal-Medium.ttf?v=2" as="font" type="font/ttf" crossorigin>
+
+
+
+<style>
+  /* Mesma tipografia e paleta do site atual (kit Elementor da home) */
+  @font-face { font-family: "Neue Montreal"; font-weight: 400; font-style: normal; font-display: swap; src: url("assets/fonts/NeueMontreal-Regular.ttf?v=2") format("truetype"); }
+  @font-face { font-family: "Neue Montreal"; font-weight: 500; font-style: normal; font-display: swap; src: url("assets/fonts/NeueMontreal-Medium.ttf?v=2") format("truetype"); }
+  @font-face { font-family: "Neue Montreal"; font-weight: 700; font-style: normal; font-display: swap; src: url("assets/fonts/NeueMontreal-Bold.ttf?v=2") format("truetype"); }
+  :root {
+    --blue: #0744AD;
+    --blue-dark: #053787;
+    --yellow: #F5B500;
+    --blue-light: #4ACCF4;
+    --navy: #061126;
+    --navy-2: #0E1D3D;
+    --ink: #141414;
+    --muted: #5F6472;
+    --line: #E4E5EA;
+    --soft: #F3F3F3;
+    --white: #FFFFFF;
+    --wa: #25D366;
+    --radius: 14px;
+    --wrap: 1160px;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; background: var(--white); color: var(--ink);
+    font-family: "Neue Montreal", system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 17px; line-height: 1.55;
+  }
+  img { max-width: 100%; display: block; }
+  .wrap > *, .row2 > *, .compare > *, .track > *, .steps > * { min-width: 0; }
+  .field input { min-width: 0; }
+  a { color: inherit; }
+  .wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 20px; }
+  h1, h2, h3 { line-height: 1.12; margin: 0; font-weight: 700; letter-spacing: -0.02em; }
+  h2 { font-size: clamp(28px, 4vw, 42px); }
+  .eyebrow {
+    display: inline-block; font-size: 13px; font-weight: 600; letter-spacing: .12em;
+    text-transform: uppercase; color: var(--blue); margin-bottom: 12px;
+  }
+  .hl { color: var(--blue); }
+  section { padding: 88px 0; }
+  .section-head { max-width: 680px; margin-bottom: 44px; }
+  .section-head p { color: var(--muted); margin: 14px 0 0; font-size: 18px; }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+    padding: 15px 26px; border-radius: 999px; border: 0; cursor: pointer;
+    font: 600 16px/1 "Neue Montreal", sans-serif; text-decoration: none;
+    transition: transform .15s ease, background .15s ease, box-shadow .15s ease;
+  }
+  .btn:active { transform: translateY(1px); }
+  .btn-blue { background: var(--blue); color: var(--white); box-shadow: 0 8px 24px -10px rgba(7,68,173,.7); }
+  .btn-blue:hover { background: var(--blue-dark); }
+  .btn-wa { background: var(--wa); color: #0B2E17; }
+  .btn-wa:hover { background: #1EBE5A; }
+  .btn-ghost { background: transparent; color: var(--white); box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.35); }
+  .btn-ghost:hover { box-shadow: inset 0 0 0 1.5px var(--white); }
+  .btn svg { width: 20px; height: 20px; flex: none; }
+
+  /* Header */
+  header.top {
+    position: sticky; top: 0; z-index: 50; background: rgba(6,17,38,.92);
+    backdrop-filter: saturate(140%) blur(10px); -webkit-backdrop-filter: saturate(140%) blur(10px);
+    border-bottom: 1px solid rgba(255,255,255,.06);
+  }
+  .top .wrap { display: flex; align-items: center; justify-content: space-between; height: 72px; gap: 20px; }
+  .top .logo img { height: 42px; width: auto; }
+  .top nav { display: flex; gap: 28px; }
+  .top nav a { color: rgba(255,255,255,.78); text-decoration: none; font-size: 15px; font-weight: 500; }
+  .top nav a:hover { color: var(--white); }
+  .top .btn { padding: 11px 18px; font-size: 15px; }
+
+  /* Hero */
+  .hero {
+    background:
+      radial-gradient(900px 500px at 85% 10%, rgba(7,68,173,.35), transparent 60%),
+      linear-gradient(180deg, var(--navy) 0%, var(--navy-2) 100%);
+    color: var(--white); padding: 72px 0 96px; overflow: hidden;
+  }
+  .hero .wrap { display: grid; grid-template-columns: 1.1fr .9fr; gap: 56px; align-items: center; }
+  .hero h1 { font-size: clamp(38px, 5.6vw, 64px); }
+  .hero .hl, .hero .eyebrow, .reviews .eyebrow, .final .eyebrow { color: var(--blue-light); }
+  .hero .perks svg { color: var(--yellow) !important; }
+  .hero h1 .strike { position: relative; color: rgba(255,255,255,.55); white-space: nowrap; }
+  .hero h1 .strike::after {
+    content: ""; position: absolute; left: -2%; right: -2%; top: 54%; height: 5px;
+    background: var(--yellow); border-radius: 3px; transform: rotate(-3deg);
+  }
+  .hero .lead { font-size: 19px; color: rgba(255,255,255,.8); margin: 22px 0 32px; max-width: 540px; }
+  .hero .ctas { display: flex; flex-wrap: wrap; gap: 12px; }
+  .hero .perks { list-style: none; padding: 0; margin: 36px 0 0; display: flex; flex-wrap: wrap; gap: 10px 22px; }
+  .hero .perks li { display: flex; align-items: center; gap: 8px; font-size: 15px; color: rgba(255,255,255,.85); }
+  .hero .perks svg { width: 18px; height: 18px; color: var(--blue); flex: none; }
+
+  /* Quote form */
+  .quote {
+    background: var(--white); color: var(--ink); border-radius: 20px; padding: 28px;
+    box-shadow: 0 30px 80px -30px rgba(0,0,0,.6);
+  }
+  .quote h2 { font-size: 24px; }
+  .quote .sub { color: var(--muted); font-size: 15px; margin: 6px 0 20px; }
+  .field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
+  .field label { font-size: 13px; font-weight: 600; color: var(--navy); letter-spacing: .02em; }
+  .field input, .field select {
+    width: 100%; height: 50px; padding: 0 14px; border-radius: 10px;
+    border: 1.5px solid var(--line); background: var(--white); color: var(--ink);
+    font: 500 16px "Neue Montreal", sans-serif; appearance: none; -webkit-appearance: none;
+  }
+  .field select {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23061126' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat; background-position: right 14px center; padding-right: 36px;
+  }
+  .field input:focus, .field select:focus { outline: none; border-color: var(--navy); box-shadow: 0 0 0 3px rgba(6,17,38,.12); }
+  .field.invalid input, .field.invalid select { border-color: var(--blue); }
+  .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .row2.dt { grid-template-columns: 1.35fr 1fr; }
+  .quote .btn { width: 100%; margin-top: 6px; padding: 17px; font-size: 17px; }
+  .quote .note { font-size: 13px; color: var(--muted); text-align: center; margin: 12px 0 0; }
+  .form-err { color: var(--blue); font-size: 14px; margin: 0 0 10px; display: none; }
+  .form-err.show { display: block; }
+
+  /* Promise band */
+  .promise { background: var(--blue); color: var(--white); padding: 0; }
+  .promise .wrap { display: grid; grid-template-columns: auto 1fr; gap: 28px; align-items: center; padding-top: 34px; padding-bottom: 34px; }
+  .promise .tag { font-size: clamp(22px, 3vw, 30px); font-weight: 700; letter-spacing: -0.01em; line-height: 1.15; }
+  .promise p { margin: 0; font-size: 17px; color: rgba(255,255,255,.92); max-width: 620px; }
+
+  /* Compare */
+  .compare { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .cmp { border-radius: var(--radius); padding: 30px; border: 1.5px solid var(--line); }
+  .cmp h3 { font-size: 20px; margin-bottom: 18px; display: flex; align-items: center; gap: 10px; }
+  .cmp ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+  .cmp li { display: flex; gap: 10px; align-items: flex-start; }
+  .cmp li svg { width: 20px; height: 20px; flex: none; margin-top: 2px; }
+  .cmp.them { background: var(--soft); border-color: transparent; color: var(--muted); }
+  .cmp.them svg { color: #9A9EAD; }
+  .cmp.us { border-color: var(--navy); box-shadow: 0 20px 50px -30px rgba(6,17,38,.5); }
+  .cmp.us svg { color: var(--blue); }
+  .cmp .quote-mark { font-style: italic; }
+
+  /* Fleet */
+  .fleet { background: var(--soft); }
+  .carousel { position: relative; }
+  .track {
+    display: flex; gap: 22px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth;
+    padding: 4px 2px 24px; margin: -4px -2px 0; scrollbar-width: none; -webkit-overflow-scrolling: touch;
+  }
+  .track::-webkit-scrollbar { display: none; }
+  .track > * { flex: 0 0 calc((100% - 66px) / 4); scroll-snap-align: start; }
+  .track.rev-grid > * { flex-basis: calc((100% - 44px) / 3); }
+  .car-nav {
+    position: absolute; top: 34%; z-index: 2; width: 48px; height: 48px; border-radius: 50%; border: 0; cursor: pointer;
+    background: var(--white); color: var(--navy); box-shadow: 0 10px 30px -10px rgba(6,17,38,.45);
+    display: grid; place-items: center; transition: transform .15s ease, opacity .15s ease;
+  }
+  .car-nav:hover { transform: scale(1.06); }
+  .car-nav svg { width: 22px; height: 22px; }
+  .car-nav.prev { left: -20px; }
+  .car-nav.next { right: -20px; }
+  @media (min-width: 1300px) { .car-nav.prev { left: -66px; } .car-nav.next { right: -66px; } }
+  @media (max-width: 1100px) { .track > * { flex-basis: calc((100% - 44px) / 3); } .track.rev-grid > * { flex-basis: calc((100% - 22px) / 2); } }
+  .car {
+    background: var(--white); border-radius: 18px; overflow: hidden; display: flex; flex-direction: column;
+    box-shadow: 0 1px 0 var(--line); transition: transform .2s ease, box-shadow .2s ease;
+  }
+  .car:hover { transform: translateY(-4px); box-shadow: 0 24px 50px -28px rgba(6,17,38,.45); }
+  .car-media {
+    position: relative; aspect-ratio: 5 / 3;
+    background:
+      radial-gradient(420px 200px at 50% 110%, rgba(7,68,173,.45), transparent 70%),
+      linear-gradient(160deg, var(--navy), var(--navy-2));
+    display: grid; place-items: center; color: rgba(255,255,255,.9);
+  }
+  .car-media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .car-media .ph { text-align: center; padding: 20px; }
+  .car-media img + .ph { display: none; }
+  .car-media .ph svg { display: block; width: 120px; height: 50px; opacity: .9; margin: 0 auto 10px; }
+  .car-media .ph span { font-size: 13px; letter-spacing: .1em; text-transform: uppercase; opacity: .55; }
+  .car-media .badge {
+    position: absolute; top: 14px; left: 14px; z-index: 1; background: var(--white); color: var(--navy);
+    font-size: 12px; font-weight: 700; padding: 6px 10px; border-radius: 999px; letter-spacing: .03em;
+  }
+  .car-body { padding: 22px 22px 24px; display: flex; flex-direction: column; flex: 1; }
+  .car-body .type { font-size: 13px; color: var(--muted); font-weight: 500; text-transform: uppercase; letter-spacing: .08em; }
+  .car-body h3 { font-size: 24px; margin: 4px 0 12px; }
+  .car-body p { color: var(--muted); font-size: 15px; margin: 0 0 16px; }
+  .specs { list-style: none; padding: 0; margin: 0 0 20px; display: flex; flex-wrap: wrap; gap: 8px; }
+  .specs li { font-size: 13px; font-weight: 600; background: var(--soft); color: var(--navy); padding: 6px 10px; border-radius: 8px; }
+  .car-body .btn { margin-top: auto; width: 100%; }
+  .fleet-note { text-align: center; color: var(--muted); margin: 32px 0 0; font-size: 15px; }
+  .fleet-note a { color: var(--navy); font-weight: 600; }
+
+  /* Steps */
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; counter-reset: s; }
+  .step { padding: 28px; border-radius: var(--radius); border: 1.5px solid var(--line); position: relative; }
+  .step::before {
+    counter-increment: s; content: "0" counter(s); display: block; font-size: 15px; font-weight: 700;
+    color: var(--blue); margin-bottom: 18px; letter-spacing: .05em;
+  }
+  .step h3 { font-size: 20px; margin-bottom: 8px; }
+  .step p { color: var(--muted); margin: 0; font-size: 16px; }
+
+  /* Reviews */
+  .reviews { background: var(--navy); color: var(--white); }
+  .reviews .section-head p { color: rgba(255,255,255,.7); }
+  .reviews .car-nav { background: var(--blue); color: var(--white); }
+  .rev { margin: 0; display: flex; flex-direction: column; background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.1); border-radius: var(--radius); padding: 26px; }
+  .rev .stars { color: var(--yellow); letter-spacing: 2px; margin-bottom: 14px; }
+  .rev blockquote { margin: 0 0 10px; color: var(--white); font-size: 17px; line-height: 1.5; }
+  .rev .tr { margin: 0 0 20px; color: rgba(255,255,255,.6); font-size: 14px; line-height: 1.5; }
+  .rev .tr::before { content: "Tradução: "; font-weight: 600; color: rgba(255,255,255,.75); }
+  .rev .who { margin-top: auto; display: flex; align-items: center; gap: 12px; font-weight: 600; font-size: 15px; }
+  .rev .who small { display: block; font-weight: 400; color: rgba(255,255,255,.55); font-size: 13px; }
+  .rev .av { width: 40px; height: 40px; border-radius: 50%; background: var(--blue); color: var(--white); display: grid; place-items: center; font-weight: 700; flex: none; object-fit: cover; }
+  .rev-more { display: flex; justify-content: center; margin-top: 36px; }
+
+  /* FAQ */
+  .faq-grid { display: grid; grid-template-columns: .8fr 1.2fr; gap: 56px; align-items: start; }
+  .faq-list { border-top: 1.5px solid var(--line); }
+  details { border-bottom: 1.5px solid var(--line); }
+  summary {
+    list-style: none; cursor: pointer; padding: 22px 44px 22px 0; position: relative;
+    font-size: 18px; font-weight: 600; color: var(--navy);
+  }
+  summary::-webkit-details-marker { display: none; }
+  summary::after {
+    content: ""; position: absolute; right: 6px; top: 50%; width: 14px; height: 14px; margin-top: -9px;
+    border-right: 2.5px solid var(--blue); border-bottom: 2.5px solid var(--blue);
+    transform: rotate(45deg); transition: transform .2s ease;
+  }
+  details[open] summary::after { transform: rotate(-135deg); margin-top: -2px; }
+  details .ans { padding: 0 0 22px; color: var(--muted); margin: 0; }
+
+  /* Final CTA */
+  .final { background: linear-gradient(135deg, var(--navy), var(--navy-2)); color: var(--white); text-align: center; }
+  .final h2 { max-width: 760px; margin: 0 auto; }
+  .final p { color: rgba(255,255,255,.75); margin: 16px auto 32px; max-width: 560px; font-size: 18px; }
+  .final .ctas { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+
+  footer { background: #030A18; color: rgba(255,255,255,.6); padding: 40px 0; font-size: 14px; }
+  footer .wrap { display: flex; flex-wrap: wrap; gap: 20px; justify-content: space-between; align-items: center; }
+  footer img { height: 34px; width: auto; }
+  footer a { color: rgba(255,255,255,.85); text-decoration: none; }
+
+  /* Floating WhatsApp */
+  .fab {
+    position: fixed; right: 18px; bottom: 18px; z-index: 60; width: 60px; height: 60px; border-radius: 50%;
+    background: var(--wa); display: grid; place-items: center; box-shadow: 0 12px 30px -8px rgba(0,0,0,.45);
+    transition: transform .2s ease;
+  }
+  .fab:hover { transform: scale(1.06); }
+  .fab svg { width: 32px; height: 32px; color: var(--white); }
+
+  /* Responsive */
+  @media (max-width: 960px) {
+    .top nav { display: none; }
+    .hero { padding: 44px 0 64px; }
+    .hero .wrap { grid-template-columns: 1fr; gap: 40px; }
+    .steps { grid-template-columns: 1fr; max-width: 520px; margin: 0 auto; }
+    .track > *, .track.rev-grid > * { flex-basis: calc((100% - 22px) / 2); }
+    .compare { grid-template-columns: 1fr; }
+    .faq-grid { grid-template-columns: 1fr; gap: 28px; }
+    .promise .wrap { grid-template-columns: 1fr; gap: 10px; }
+    section { padding: 64px 0; }
+  }
+  @media (max-width: 640px) {
+    .track > *, .track.rev-grid > * { flex-basis: 84%; }
+    .car-nav { display: none; }
+  }
+  @media (max-width: 520px) {
+    .wrap { padding: 0 16px; }
+    .top .wrap { height: 64px; }
+    .top .logo img { height: 34px; }
+    .top .btn span { display: none; }
+    .top .btn { padding: 11px; }
+    .quote { padding: 22px 18px; }
+    .row2 { grid-template-columns: 1fr; gap: 0; }
+    .row2.dt { grid-template-columns: 1.35fr 1fr; gap: 10px; }
+    .hero .ctas .btn { flex: 1 1 100%; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    * { transition: none !important; }
+  }
+</style>
+<link rel="stylesheet" href="brand.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.08 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35zM12.04 21.5h-.01a9.45 9.45 0 0 1-4.82-1.32l-.35-.21-3.58.94.96-3.49-.23-.36a9.43 9.43 0 0 1-1.45-5.03c0-5.22 4.25-9.46 9.48-9.46 2.53 0 4.9.99 6.69 2.78a9.4 9.4 0 0 1 2.77 6.7c0 5.22-4.25 9.45-9.46 9.45zm8.05-17.5A11.3 11.3 0 0 0 12.04.66C5.77.66.66 5.76.66 12.03c0 2 .52 3.96 1.52 5.69L.57 23.6l6.03-1.58a11.35 11.35 0 0 0 5.43 1.38h.01c6.27 0 11.38-5.1 11.38-11.37 0-3.04-1.18-5.9-3.33-8.04z"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-car" viewBox="0 0 120 50"><path fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" d="M6 36v-8c0-3 2-5 5-6l14-3 14-10c2-1.5 4-2 6-2h30c2.5 0 4.5 1 6 3l9 11 16 3c3 .6 5 3 5 6v6c0 2-1.5 3.5-3.5 3.5H104M34 39.5h52M16 39.5H9.5C7.5 39.5 6 38 6 36"/><circle cx="25" cy="39" r="8" fill="none" stroke="currentColor" stroke-width="2.5"/><circle cx="95" cy="39" r="8" fill="none" stroke="currentColor" stroke-width="2.5"/><path fill="none" stroke="currentColor" stroke-width="2" d="M42 19h26V10M72 19h18l-8-9H72z"/></symbol>
+</svg>
+
+<header class="top">
+  <div class="wrap">
+    <a href="#" class="logo" aria-label="Icom Orlando — início"><img src="assets/logo-icom-orlando.png" alt="Icom Orlando" width="1774" height="887"></a>
+    <nav aria-label="Principal">
+      <a href="#frota">Frota</a>
+      <a href="#como-funciona">Como funciona</a>
+      <a href="#avaliacoes">Avaliações</a>
+      <a href="#duvidas">Dúvidas</a>
+    </nav>
+    <a class="btn btn-wa js-wa" data-wa-src="header" href="https://wa.me/17543493532" target="_blank" rel="noopener" aria-label="Falar no WhatsApp">
+      <svg><use href="#i-wa"/></svg><span>Falar no WhatsApp</span>
+    </a>
+  </div>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <span class="eyebrow">Aluguel de carros · Aeroportos MCO e Sanford</span>
+        <h1>Aqui você não aluga <span class="strike">categoria</span>.<br>Aluga <span class="hl">o carro que quer dirigir.</span></h1>
+        <p class="lead">Nada de “compacto <em>ou similar</em>”. Você escolhe o modelo e é exatamente esse carro que vai estar te esperando, na hora e no local que você marcar.</p>
+        <div class="ctas">
+          <a class="btn btn-blue" href="#reservar">Consultar disponibilidade</a>
+          <a class="btn btn-ghost" href="#frota">Ver a frota</a>
+        </div>
+        <ul class="perks">
+          <li><svg><use href="#i-check"/></svg>Aceitamos CNH brasileira</li>
+          <li><svg><use href="#i-check"/></svg>A partir de 18 anos</li>
+          <li><svg><use href="#i-check"/></svg>Na maioria dos casos, sem caução</li>
+          <li><svg><use href="#i-check"/></svg>Atendimento em português</li>
+        </ul>
+      </div>
+
+      <!-- QUICK FORM → WHATSAPP -->
+      <form class="quote" id="reservar" novalidate>
+        <h2>Consulte pelo WhatsApp</h2>
+        <p class="sub">Preencha e a mensagem já sai pronta pra gente.</p>
+        <div class="row2 dt">
+          <div class="field">
+            <label for="f-chegada">Chegada · dia</label>
+            <input type="date" id="f-chegada" name="chegada" required>
+          </div>
+          <div class="field">
+            <label for="f-hchegada">Horário</label>
+            <select id="f-hchegada" name="hora_chegada" class="js-hours" required><option value="" selected disabled>--:--</option></select>
+          </div>
+        </div>
+        <div class="row2 dt">
+          <div class="field">
+            <label for="f-retorno">Retorno · dia</label>
+            <input type="date" id="f-retorno" name="retorno" required>
+          </div>
+          <div class="field">
+            <label for="f-hretorno">Horário</label>
+            <select id="f-hretorno" name="hora_retorno" class="js-hours" required><option value="" selected disabled>--:--</option></select>
+          </div>
+        </div>
+        <div class="field">
+          <label for="f-local">Local de retirada</label>
+          <select id="f-local" name="local" required>
+            <option value="" selected disabled>Selecione</option>
+            <option>Aeroporto de Orlando (MCO)</option>
+            <option>Aeroporto de Sanford (SFB)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="f-carro">Carro</label>
+          <select id="f-carro" name="carro" required>
+            <option value="" selected disabled>Selecione</option>
+            <option>Cadillac Escalade</option>
+            <option>Kia Sorento</option>
+            <option>Chrysler Voyager</option>
+            <option>Toyota RAV4</option>
+            <option>Nissan Sentra</option>
+            <option>Nissan Versa</option>
+            <option>Ford Focus</option>
+            <option>Ainda não sei, quero ajuda pra escolher</option>
+          </select>
+        </div>
+        <p class="form-err" id="form-err" role="alert"></p>
+        <button type="submit" class="btn btn-wa"><svg><use href="#i-wa"/></svg>Enviar no WhatsApp</button>
+        <p class="note">Sem cadastro. Você fala direto com a nossa equipe.</p>
+      </form>
+    </div>
+  </section>
+
+  <!-- PROMISE -->
+  <div class="promise">
+    <div class="wrap">
+      <div class="tag">O carro que você escolhe<br>é o carro que você dirige.</div>
+      <p>Nas grandes locadoras você reserva uma categoria e descobre o carro só no balcão. Aqui cada carro tem nome, foto e é reservado pra você.</p>
+    </div>
+  </div>
+
+  <!-- COMPARE -->
+  <section>
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Por que é diferente</span>
+        <h2>Locadora tradicional <span class="hl">x</span> Icom Orlando</h2>
+      </div>
+      <div class="compare">
+        <div class="cmp them">
+          <h3>Locadora tradicional</h3>
+          <ul>
+            <li><svg><use href="#i-x"/></svg><span>Você reserva uma categoria, <span class="quote-mark">“ou similar”</span></span></li>
+            <li><svg><use href="#i-x"/></svg><span>Descobre o carro só no balcão</span></li>
+            <li><svg><use href="#i-x"/></svg><span>Fila no aeroporto e atendimento em inglês</span></li>
+            <li><svg><use href="#i-x"/></svg><span>Caução alta bloqueada no cartão</span></li>
+          </ul>
+        </div>
+        <div class="cmp us">
+          <h3>Icom Orlando</h3>
+          <ul>
+            <li><svg><use href="#i-check"/></svg><span>Você escolhe o <strong>modelo exato</strong> que vai dirigir</span></li>
+            <li><svg><use href="#i-check"/></svg><span>Retirada no Aeroporto de Orlando (MCO) ou no de Sanford (SFB), onde for melhor pra você</span></li>
+            <li><svg><use href="#i-check"/></svg><span>Atendimento em português, direto no WhatsApp</span></li>
+            <li><svg><use href="#i-check"/></svg><span>Na maioria dos casos, <strong>sem caução</strong> (depende da proteção escolhida)</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FLEET -->
+  <section class="fleet" id="frota">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Nossa frota</span>
+        <h2>Escolha o seu carro</h2>
+        <p>Você escolhe o modelo e é ele que você vai dirigir. Toque em “Quero este” e a gente confirma ano, cor e disponibilidade pras suas datas.</p>
+      </div>
+
+      <div class="carousel">
+      <button class="car-nav prev" type="button" aria-label="Carro anterior"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <button class="car-nav next" type="button" aria-label="Próximo carro"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <div class="cars track">
+        <!-- Fotos em assets/frota/<nome>.jpg. Ao trocar uma foto, aumente o ?v= para o Cloudflare buscar a nova. -->
+        <article class="car">
+          <div class="car-media">
+            <span class="badge">Luxo</span>
+            <img src="assets/frota/escalade.jpg?v=2" alt="Cadillac Escalade preto" loading="lazy" onerror="this.remove()">
+            <div class="ph"><svg><use href="#i-car"/></svg><span>Foto em breve</span></div>
+          </div>
+          <div class="car-body">
+            <span class="type">SUV grande de luxo</span>
+            <h3>Cadillac Escalade</h3>
+            <p>Espaço de sobra, conforto de primeira e presença. Perfeito pra família grande, grupo ou pra chegar com estilo.</p>
+            <ul class="specs"><li>3 fileiras</li><li>Automático</li><li>Muito porta-malas</li></ul>
+            <a class="btn btn-blue js-wa" data-wa-src="frota" data-carro="Cadillac Escalade" href="https://wa.me/17543493532" target="_blank" rel="noopener">Quero este</a>
+          </div>
+        </article>
+
+        <article class="car">
+          <div class="car-media">
+            <span class="badge">Família</span>
+            <img src="assets/frota/sorento.jpg?v=1" alt="Kia Sorento preto" loading="lazy" onerror="this.remove()">
+            <div class="ph"><svg><use href="#i-car"/></svg><span>Foto em breve</span></div>
+          </div>
+          <div class="car-body">
+            <span class="type">SUV</span>
+            <h3>Kia Sorento</h3>
+            <p>Espaço e conforto pra família, com altura de SUV pra embarcar e guardar as malas. Ótimo pra parques e pra pegar a estrada na Flórida.</p>
+            <ul class="specs"><li>3 fileiras no 2026</li><li>Automático</li><li>Vários anos</li></ul>
+            <a class="btn btn-blue js-wa" data-wa-src="frota" data-carro="Kia Sorento" href="https://wa.me/17543493532" target="_blank" rel="noopener">Quero este</a>
+          </div>
+        </article>
+
+        <article class="car">
+          <div class="car-media">
+            <span class="badge">Família</span>
+            <img src="assets/frota/voyager.jpg?v=1" alt="Chrysler Voyager preta" loading="lazy" onerror="this.remove()">
+            <div class="ph"><svg><use href="#i-car"/></svg><span>Foto em breve</span></div>
+          </div>
+          <div class="car-body">
+            <span class="type">Minivan</span>
+            <h3>Chrysler Voyager</h3>
+            <p>Portas laterais deslizantes, embarque fácil pra criança e carrinho, e espaço pra família toda. Feita pra quem vem pros parques.</p>
+            <ul class="specs"><li>3 fileiras</li><li>Automático</li><li>Portas deslizantes</li></ul>
+            <a class="btn btn-blue js-wa" data-wa-src="frota" data-carro="Chrysler Voyager" href="https://wa.me/17543493532" target="_blank" rel="noopener">Quero este</a>
+          </div>
+        </article>
+
+        <article class="car">
+          <div class="car-media">
+            <span class="badge">Versátil</span>
+            <img src="assets/frota/rav4.jpg?v=1" alt="Toyota RAV4 cinza" loading="lazy" onerror="this.remove()">
+            <div class="ph"><svg><use href="#i-car"/></svg><span>Foto em breve</span></div>
+          </div>
+          <div class="car-body">
+            <span class="type">SUV compacto</span>
+            <h3>Toyota RAV4</h3>
+            <p>Posição alta de dirigir e bom espaço pra malas, sem ser grande demais pra estacionar. Boa escolha pra casal ou família pequena.</p>
+            <ul class="specs"><li>5 lugares</li><li>Automático</li><li>Fácil de estacionar</li></ul>
+            <a class="btn btn-blue js-wa" data-wa-src="frota" data-carro="Toyota RAV4" href="https://wa.me/17543493532" target="_blank" rel="noopener">Quero este</a>
+          </div>
+        </article>
+
+        <article class="car">
+          <div class="car-media">
+            <span class="badge">Econômico</span>
+            <img src="assets/frota/sentra.jpg?v=2" alt="Nissan Sentra vermelho" loading="lazy" onerror="this.remove()">
+            <div class="ph"><svg><use href="#i-car"/></svg><span>Foto em breve</span></div>
+          </div>
+          <div class="car-body">
+            <span class="type">Sedan</span>
+            <h3>Nissan Sentra</h3>
+            <p>Confortável, econômico e fácil de dirigir e estacionar. Ideal pra casal, viagem a trabalho ou quem quer gastar pouco com combustível.</p>
+            <ul class="specs"><li>5 lugares</li><li>Automático</li><li>Econômico</li></ul>
+            <a class="btn btn-blue js-wa" data-wa-src="frota" data-carro="Nissan Sentra" href="https://wa.me/17543493532" target="_blank" rel="noopener">Quero este</a>
+          </div>
+        </article>
+
+        <article class="car">
+          <div class="car-media">
+            <span class="badge">Econômico</span>
+            <img src="assets/frota/versa.jpg?v=1" alt="Nissan Versa cinza" loading="lazy" onerror="this.remove()">
+            <div class="ph"><svg><use href="#i-car"/></svg><span>Foto em breve</span></div>
+          </div>
+          <div class="car-body">
+            <span class="type">Sedan compacto</span>
+            <h3>Nissan Versa</h3>
+            <p>Pequeno por fora e prático no dia a dia. Bom pra quem quer rodar por Orlando gastando pouco com combustível.</p>
+            <ul class="specs"><li>5 lugares</li><li>Automático</li><li>Compacto</li></ul>
+            <a class="btn btn-blue js-wa" data-wa-src="frota" data-carro="Nissan Versa" href="https://wa.me/17543493532" target="_blank" rel="noopener">Quero este</a>
+          </div>
+        </article>
+
+        <article class="car">
+          <div class="car-media">
+            <span class="badge">Econômico</span>
+            <img src="assets/frota/focus.jpg?v=1" alt="Ford Focus preto" loading="lazy" onerror="this.remove()">
+            <div class="ph"><svg><use href="#i-car"/></svg><span>Foto em breve</span></div>
+          </div>
+          <div class="car-body">
+            <span class="type">Sedan</span>
+            <h3>Ford Focus</h3>
+            <p>Sedan simples e fácil de dirigir, com bom equilíbrio entre conforto e economia. Bom pra casal ou viagem a trabalho.</p>
+            <ul class="specs"><li>5 lugares</li><li>Automático</li><li>Econômico</li></ul>
+            <a class="btn btn-blue js-wa" data-wa-src="frota" data-carro="Ford Focus" href="https://wa.me/17543493532" target="_blank" rel="noopener">Quero este</a>
+          </div>
+        </article>
+      </div>
+      </div>
+
+      <p class="fleet-note">Procurando outro modelo? <a class="js-wa" data-wa-src="frota-outro" href="https://wa.me/17543493532" target="_blank" rel="noopener">Fala com a gente</a>, a frota está crescendo.</p>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section id="como-funciona">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Como funciona</span>
+        <h2>Reservar é simples assim</h2>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <h3>Escolha o carro</h3>
+          <p>Veja a frota e escolha o modelo que você quer dirigir. Sem categoria, sem surpresa.</p>
+        </div>
+        <div class="step">
+          <h3>Chame no WhatsApp</h3>
+          <p>Mande as datas e o local de retirada. A gente confirma a disponibilidade e tira todas as suas dúvidas em português.</p>
+        </div>
+        <div class="step">
+          <h3>Retire e aproveite</h3>
+          <p>Pegue o carro no Aeroporto de Orlando (MCO) ou no de Sanford (SFB). Os pedágios você acerta só depois da viagem.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- REVIEWS: 30 avaliações reais da Turo, geradas por reviews-db/home_reviews.py (escolha + tradução em reviews-db/home_picks.json). Não editar à mão entre os marcadores. -->
+  <section class="reviews" id="avaliacoes">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Avaliações</span>
+        <h2>Quem alugou, recomenda</h2>
+        <p>Avaliações reais de clientes da nossa operação parceira na Turo.</p>
+      </div>
+      <div class="carousel">
+      <button class="car-nav prev" type="button" aria-label="Anterior"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <button class="car-nav next" type="button" aria-label="Próximo"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <div class="rev-grid track">
+        <!-- REVIEWS:START -->
+        <figure class="rev">
+          <div class="stars" aria-label="5 de 5 estrelas">★★★★★</div>
+          <blockquote lang="en">“Renting the Kia Sorento was a great experience. The directions and instructions were perfect. The car ride very nice and was great on mileage. I would definitely recommend renting here. Thank you!!”</blockquote>
+          <p class="tr">Alugar o Kia Sorento foi uma ótima experiência. As orientações e instruções foram perfeitas. O carro anda muito bem e é econômico. Com certeza recomendo alugar aqui. Obrigada!!</p>
+          <figcaption class="who"><img class="av" src="avaliacoes/img/22665398_1789828912000.jpg" alt="" width="40" height="40" loading="lazy"><span>Christine<small>19 set 2026</small></span></figcaption>
+        </figure>
+        <figure class="rev">
+          <div class="stars" aria-label="5 de 5 estrelas">★★★★★</div>
+          <blockquote lang="en">“Great Car quality, the host was available and he went above and beyond.
+I am so pleased with this company and I will rent from them again.”</blockquote>
+          <p class="tr">Carro de ótima qualidade, e o anfitrião estava sempre disponível e foi além do esperado. Estou muito satisfeita com essa empresa e vou alugar com eles de novo.</p>
+          <figcaption class="who"><img class="av" src="avaliacoes/img/19906796_1788901989000.jpg" alt="" width="40" height="40" loading="lazy"><span>Teresa<small>8 set 2026</small></span></figcaption>
+        </figure>
+        <figure class="rev">
+          <div class="stars" aria-label="5 de 5 estrelas">★★★★★</div>
+          <blockquote lang="en">“The 2025 Nissan Versa was in excellent condition and drove smoothly. Pickup was organized and convenient, and the host provided clear communication throughout the whole trip. It was a great experience to would rent again.”</blockquote>
+          <p class="tr">O Nissan Versa 2025 estava em excelente estado e andava muito bem. A retirada foi organizada e prática, e o anfitrião se comunicou com clareza durante toda a viagem. Foi uma ótima experiência, alugaria de novo.</p>
+          <figcaption class="who"><img class="av" src="avaliacoes/img/30539002_1788203532000.jpg" alt="" width="40" height="40" loading="lazy"><span>Ashley<small>31 ago 2026</small></span></figcaption>
+        </figure>
+        <figure class="rev">
+          <div class="stars" aria-label="5 de 5 estrelas">★★★★★</div>
+          <blockquote lang="en">“The car was perfect. Pickup/dropoff location was great. The whole process went smoothly. Car was clean. No issues at all. Host was very nice and accommodating. Communication was great. 10/10 would recommend✨‼️”</blockquote>
+          <p class="tr">O carro estava perfeito. O local de retirada e devolução era ótimo, tudo correu tranquilo e o carro estava limpo. Nenhum problema. O anfitrião foi muito simpático e prestativo, e a comunicação foi ótima. Nota 10, recomendo!</p>
+          <figcaption class="who"><img class="av" src="avaliacoes/img/19832772_1787480969000.jpg" alt="" width="40" height="40" loading="lazy"><span>Breyona<small>23 ago 2026</small></span></figcaption>
+        </figure>
+        <figure class="rev">
+          <div class="stars" aria-label="5 de 5 estrelas">★★★★★</div>
+          <blockquote lang="en">“This car was everything I needed and more super spacious , extremely comfortable and clean , and very reliable . It fit all my family comfortably . I would definitely rent this car again in the future .”</blockquote>
+          <p class="tr">O carro tinha tudo o que eu precisava e mais: super espaçoso, muito confortável, limpo e confiável. Coube toda a minha família com conforto. Com certeza alugaria esse carro de novo.</p>
+          <figcaption class="who"><img class="av" src="avaliacoes/img/25237793_1785792308000.jpg" alt="" width="40" height="40" loading="lazy"><span>Alexandria<small>3 ago 2026</small></span></figcaption>
+        </figure>
+        <figure class="rev">
+          <div class="stars" aria-label="5 de 5 estrelas">★★★★★</div>
+          <blockquote lang="en">“THE BEST HOST I HAVE EVER HAD ! Not exaggerating. Car was so clean and smooth. I am visiting from Houston but every time I come to Orlando will be definitely looking for this host !”</blockquote>
+          <p class="tr">O MELHOR ANFITRIÃO QUE JÁ TIVE! Sem exagero. O carro estava muito limpo e macio de dirigir. Venho de Houston, e toda vez que vier a Orlando vou procurar esse anfitrião!</p>
+          <figcaption class="who"><img class="av" src="avaliacoes/img/16180559_1783969044000.jpg" alt="" width="40" height="40" loading="lazy"><span>Jesica<small>13 jul 2026</small></span></figcaption>
+        </figure>
+        <figure class="rev">
+          <div class="stars" aria-label="5 de 5 estrelas">★★★★★</div>
+          <blockquote lang="en">“Excellent car, excellent hosts
+Perfect stay with a perfect car, we really felt supported whenever we needed it.
+Highly recommended”</blockquote>
+          <p class="tr">Carro excelente, anfitriões excelentes. Estadia perfeita com um carro perfeito, e nos sentimos amparados sempre que precisamos. Super recomendado.</p>
+          <figcaption class="who"><img class="av" src="avaliacoes/img/43529426_1783297426000.jpg" alt="" width="40" height="40" loading="lazy"><span>Guillaume<small>5 jul 2026</small></span></figcaption>
+        </figure>
+        <figure class="rev">
+          <div class="stars" aria-label="5 de 5 estrelas">★★★★★</div>
+          <blockquote lang="en">“the car was amazing ,very clean, ride was very smooth and the transaction was easy with the instructions and location. considering it was at last minute booking thanks for everything the host is very professional highly recommend it”</blockquote>
+          <p class="tr">O carro era incrível, muito limpo, macio de dirigir, e com as instruções e a localização tudo foi fácil, mesmo reservando em cima da hora. Obrigado por tudo, o anfitrião é muito profissional. Recomendo muito.</p>
+          <figcaption class="who"><img class="av" src="avaliacoes/img/11679816_1782096273000.jpg" alt="" width="40" height="40" loading="lazy"><span>Jesus<small>21 jun 2026</small></span></figcaption>
+        </figure>
+        <figure class="rev">
+          <div class="stars" aria-label="5 de 5 estrelas">★★★★★</div>
+          <blockquote lang="en">“Easy pickup, fantastic communication. Car was exactly as described and in amazing condition. Clean inside and out! Would highly recommend and rent from again 😊”</blockquote>
+          <p class="tr">Retirada fácil, comunicação fantástica. O carro era exatamente como descrito e estava impecável, limpo por dentro e por fora! Recomendo muito e alugaria de novo 😊</p>
+          <figcaption class="who"><img class="av" src="avaliacoes/img/18683586_1781284010000.jpg" alt="" width="40" height="40" loading="lazy"><span>Caleb<small>12 jun 2026</small></span></figcaption>
+        </figure>
+        <figure class="rev">
+          <div class="stars" aria-label="5 de 5 estrelas">★★★★★</div>
+          <blockquote lang="en">“The car was beautiful and clean and the host was very nice and professional. I look forward to renting from them again”</blockquote>
+          <p class="tr">O carro era lindo e limpo, e o anfitrião foi muito simpático e profissional. Quero alugar com eles de novo.</p>
+          <figcaption class="who"><img class="av" src="avaliacoes/img/22127454_1781185531000.jpg" alt="" width="40" height="40" loading="lazy"><span>Frank<small>11 jun 2026</small></span></figcaption>
+        </figure>
+        <figure class="rev">
+          <div class="stars" aria-label="5 de 5 estrelas">★★★★★</div>
+          <blockquote lang="en">“The car was immaculate, and drove like a dream! The hosts were kind, professional, and accessible! HIGHLY recommend them! I will use them again when I need to!”</blockquote>
+          <p class="tr">O carro estava impecável e dirigia como um sonho! Os anfitriões foram gentis, profissionais e sempre disponíveis. Recomendo DEMAIS! Vou usar de novo quando precisar!</p>
+          <figcaption class="who"><img class="av" src="avaliacoes/img/22521758_1780964048000.jpg" alt="" width="40" height="40" loading="lazy"><span>Vilmaris<small>8 jun 2026</small></span></figcaption>
+        </figure>
+        <figure class="rev">
+          <div class="stars" aria-label="5 de 5 estrelas">★★★★★</div>
+          <blockquote lang="en">“Very awesome ride! Super clean, owners are very courteous, professional and great to deal with! Would highly recommended! Will use again in the near future.”</blockquote>
+          <p class="tr">Carro sensacional! Super limpo, e os donos são muito educados, profissionais e ótimos de lidar! Recomendo muito! Vou usar de novo em breve.</p>
+          <figcaption class="who"><img class="av" src="avaliacoes/img/49702486_1780254388000.jpg" alt="" width="40" height="40" loading="lazy"><span>George<small>31 mai 2026</small></span></figcaption>
+        </figure>
+        <figure class="rev">
+          <div class="stars" aria-label="5 de 5 estrelas">★★★★★</div>
+          <blockquote lang="en">“These people are extraordinarily trustworthy. I left my wallet in the glove box and they returned it I even had cash inside and they didn&#x27;t even touch it. Very good wholesome people. They&#x27;re very professional and they offer amazing service.”</blockquote>
+          <p class="tr">Gente extremamente confiável. Esqueci minha carteira no porta-luvas e eles me devolveram, com o dinheiro dentro, sem tocar em nada. Pessoas muito boas e honestas. São muito profissionais e oferecem um atendimento incrível.</p>
+          <figcaption class="who"><img class="av" src="avaliacoes/img/31123739_1779146931000.jpg" alt="" width="40" height="40" loading="lazy"><span>Jazlyn<small>18 mai 2026</small></span></figcaption>
+        </figure>
+        <figure class="rev">
+          <div class="stars" aria-label="5 de 5 estrelas">★★★★★</div>
+          <blockquote lang="en">“Pickup and drop off was smooth, clear instructions were provided. The smelt good and clean, it ran smoothly. I would definitely recommend renting with this family owned business!!”</blockquote>
+          <p class="tr">Retirada e devolução tranquilas, com instruções claras. O carro estava cheiroso e limpo, e andava muito bem. Com certeza recomendo alugar com essa empresa familiar!!</p>
+          <figcaption class="who"><img class="av" src="avaliacoes/img/40619505_1778359707000.jpg" alt="" width="40" height="40" loading="lazy"><span>Renisha<small>9 mai 2026</small></span></figcaption>
+        </figure>
+        <figure class="rev">
+          <div class="stars" aria-label="5 de 5 estrelas">★★★★★</div>
+          <blockquote lang="en">“Car was amazing for me and my family, the host was amazing and they really cater to your needs! My family and I loved this Florida trip!”</blockquote>
+          <p class="tr">O carro foi incrível pra mim e pra minha família, o anfitrião foi incrível e eles realmente atendem às suas necessidades! Minha família e eu amamos essa viagem pela Flórida!</p>
+          <figcaption class="who"><img class="av" src="avaliacoes/img/23373616_1777546200000.jpg" alt="" width="40" height="40" loading="lazy"><span>Ian<small>30 abr 2026</small></span></figcaption>
+        </figure>
+        <figure class="rev">
+          <div class="stars" aria-label="5 de 5 estrelas">★★★★★</div>
+          <blockquote lang="en">“This is a clean and new car that had a smooth drive, great on gas, with a great set of hosts! Will rent from them again. Thank you all!”</blockquote>
+          <p class="tr">Carro limpo e novo, macio de dirigir, econômico e com ótimos anfitriões! Vou alugar com eles de novo. Obrigada a todos!</p>
+          <figcaption class="who"><img class="av" src="avaliacoes/img/31738408_1776339119000.jpg" alt="" width="40" height="40" loading="lazy"><span>Sierra<small>16 abr 2026</small></span></figcaption>
+        </figure>
+        <figure class="rev">
+          <div class="stars" aria-label="5 de 5 estrelas">★★★★★</div>
+          <blockquote lang="en">“Car was clean and ready on time even with me booking the trip very last minute!
+All the host have great communication.
+The pick up and drop off process was very simple”</blockquote>
+          <p class="tr">O carro estava limpo e pronto na hora, mesmo eu reservando bem em cima da hora! Todos os anfitriões se comunicam muito bem, e a retirada e a devolução foram bem simples.</p>
+          <figcaption class="who"><img class="av" src="avaliacoes/img/23890090_1770730490000.jpg" alt="" width="40" height="40" loading="lazy"><span>Allison<small>10 fev 2026</small></span></figcaption>
+        </figure>
+        <figure class="rev">
+          <div class="stars" aria-label="5 de 5 estrelas">★★★★★</div>
+          <blockquote lang="en">“Great quality vehicle, the tint was clutch. Good on gas. Bluetooth radio was superb. Very communicative host, safe, convenient, well-lit pickup/drop off location. Used the vehicle for work and it served me well. Would rent again. Thank you!”</blockquote>
+          <p class="tr">Carro de ótima qualidade, o insulfilm fez diferença. Econômico, e o rádio Bluetooth era excelente. Anfitrião muito comunicativo, local de retirada e devolução seguro, prático e bem iluminado. Usei o carro para trabalhar e me atendeu muito bem. Alugaria de novo. Obrigada!</p>
+          <figcaption class="who"><img class="av" src="avaliacoes/img/40534867_1769214807000.jpg" alt="" width="40" height="40" loading="lazy"><span>Yesenia<small>23 jan 2026</small></span></figcaption>
+        </figure>
+        <figure class="rev">
+          <div class="stars" aria-label="5 de 5 estrelas">★★★★★</div>
+          <blockquote lang="en">“Always a great experience with this rental host! The car was clean, comfortable, and exactly as described. Pickup and drop-off were smooth, and communication was fast and friendly. Definitely recommend and would rent again!”</blockquote>
+          <p class="tr">Sempre uma ótima experiência com esse anfitrião! O carro estava limpo, confortável e exatamente como descrito. Retirada e devolução tranquilas, e a comunicação foi rápida e simpática. Recomendo e alugaria de novo!</p>
+          <figcaption class="who"><img class="av" src="avaliacoes/img/5521039_1764683956000.jpg" alt="" width="40" height="40" loading="lazy"><span>Erin<small>2 dez 2025</small></span></figcaption>
+        </figure>
+        <figure class="rev">
+          <div class="stars" aria-label="5 de 5 estrelas">★★★★★</div>
+          <blockquote lang="en">“Car was available and ready at last minute, easy pick up and easy drop off. Answered quickly, very polite. Would definitely rent again!”</blockquote>
+          <p class="tr">O carro estava disponível e pronto em cima da hora, retirada e devolução fáceis. Responderam rápido, muito educados. Com certeza alugaria de novo!</p>
+          <figcaption class="who"><img class="av" src="avaliacoes/img/29471001_1763075047000.jpg" alt="" width="40" height="40" loading="lazy"><span>Kelly<small>13 nov 2025</small></span></figcaption>
+        </figure>
+        <figure class="rev">
+          <div class="stars" aria-label="5 de 5 estrelas">★★★★★</div>
+          <blockquote lang="en">“We used the minivan for my whole family to and from Disney, it worked great and was a fraction of the price than the rental companies!”</blockquote>
+          <p class="tr">Usamos a minivan pra levar a família toda pra Disney e de volta. Funcionou muito bem e custou uma fração do preço das locadoras!</p>
+          <figcaption class="who"><img class="av" src="avaliacoes/img/32985464_1760830287000.jpg" alt="" width="40" height="40" loading="lazy"><span>Annie<small>18 out 2025</small></span></figcaption>
+        </figure>
+        <figure class="rev">
+          <div class="stars" aria-label="5 de 5 estrelas">★★★★★</div>
+          <blockquote lang="pt-BR">“Felipe é super atencioso e sempre de prontidão para responder todas as mensagem e tirar todas as dúvidas. Ótimo carro, tudo deu certo.”</blockquote>
+          <figcaption class="who"><img class="av" src="avaliacoes/img/38647633_1756739907000.jpg" alt="" width="40" height="40" loading="lazy"><span>Fabio<small>1 set 2025</small></span></figcaption>
+        </figure>
+        <figure class="rev">
+          <div class="stars" aria-label="5 de 5 estrelas">★★★★★</div>
+          <blockquote lang="en">“Excellent vehicle! Very clean and spacious. Pick up instructions were clear and detailed. Drop off instructions were also clear and detailed. Communications with host was immediate. Would definitely book with this host and vehicle again in the future.”</blockquote>
+          <p class="tr">Carro excelente! Muito limpo e espaçoso. As instruções de retirada e de devolução eram claras e detalhadas, e o anfitrião respondia na hora. Com certeza reservaria de novo com esse anfitrião e esse carro.</p>
+          <figcaption class="who"><img class="av" src="avaliacoes/img/23021622_1755965132000.jpg" alt="" width="40" height="40" loading="lazy"><span>Randy<small>23 ago 2025</small></span></figcaption>
+        </figure>
+        <figure class="rev">
+          <div class="stars" aria-label="5 de 5 estrelas">★★★★★</div>
+          <blockquote lang="en">“The car was good for the duration of my trip, pick up process was easy &amp; fast, no sales rep, no counter no line to stand in &amp; the host was amazing &amp; reachable exactly when i needed to speak to him
+Drop off was smooth too &amp; shuttle was smooth
+Thank u again Turo”</blockquote>
+          <p class="tr">O carro foi ótimo durante toda a viagem. Retirada fácil e rápida: sem vendedor, sem balcão, sem fila. O anfitrião foi incrível e atendeu exatamente quando precisei. A devolução também foi tranquila.</p>
+          <figcaption class="who"><img class="av" src="avaliacoes/img/24437889_1755773727000.jpg" alt="" width="40" height="40" loading="lazy"><span>Naomi<small>21 ago 2025</small></span></figcaption>
+        </figure>
+        <figure class="rev">
+          <div class="stars" aria-label="5 de 5 estrelas">★★★★★</div>
+          <blockquote lang="en">“Wonderful host - very communicative and professional. Everything was seamless and the car’s A/C was EXCELLENT (very cold, very fast) which was needed during the heat advisory days!”</blockquote>
+          <p class="tr">Anfitrião maravilhoso, muito comunicativo e profissional. Tudo correu sem problemas, e o ar-condicionado do carro era EXCELENTE (gelava muito e rápido), essencial nos dias de alerta de calor!</p>
+          <figcaption class="who"><img class="av" src="avaliacoes/img/31128624_1753914777000.jpg" alt="" width="40" height="40" loading="lazy"><span>Michelle<small>30 jul 2025</small></span></figcaption>
+        </figure>
+        <figure class="rev">
+          <div class="stars" aria-label="5 de 5 estrelas">★★★★★</div>
+          <blockquote lang="en">“Excellent vehicle, very comfortable and very well kept. Our host Felipe was on point with instructions it made our trip so much easier.  I will definitely rent again  from Felipe on our next trip to Orlando.”</blockquote>
+          <p class="tr">Carro excelente, muito confortável e muito bem cuidado. Nosso anfitrião Felipe passou instruções certeiras, o que deixou a viagem muito mais fácil. Com certeza vou alugar com o Felipe de novo na próxima viagem a Orlando.</p>
+          <figcaption class="who"><img class="av" src="avaliacoes/img/35005990_1747705816000.jpg" alt="" width="40" height="40" loading="lazy"><span>Hilcias<small>19 mai 2025</small></span></figcaption>
+        </figure>
+        <figure class="rev">
+          <div class="stars" aria-label="5 de 5 estrelas">★★★★★</div>
+          <blockquote lang="en">“Great car, very smooth ride, tons of cargo space and good fuel economy. Host is very prompt, professional and friendly. Highly recommend!”</blockquote>
+          <p class="tr">Ótimo carro, muito macio de dirigir, muito espaço no porta-malas e econômico. Anfitrião rápido, profissional e simpático. Recomendo muito!</p>
+          <figcaption class="who"><img class="av" src="avaliacoes/img/25258172_1745694413000.jpg" alt="" width="40" height="40" loading="lazy"><span>Nolan<small>26 abr 2025</small></span></figcaption>
+        </figure>
+        <figure class="rev">
+          <div class="stars" aria-label="5 de 5 estrelas">★★★★★</div>
+          <blockquote lang="en">“Super Easy pickup and Drop off. Felipe&#x27;s communication and helpfulness was top notch. Vehicle was the perfect size for our family of 4 and all our luggage.  Great experience, Highly Recommend!!!”</blockquote>
+          <p class="tr">Retirada e devolução super fáceis. A comunicação e a prestatividade do Felipe foram nota 10. O carro tinha o tamanho perfeito para nossa família de 4 e todas as malas. Ótima experiência, recomendo muito!!!</p>
+          <figcaption class="who"><img class="av" src="avaliacoes/img/10092028_1745287928000.jpg" alt="" width="40" height="40" loading="lazy"><span>Erinn<small>21 abr 2025</small></span></figcaption>
+        </figure>
+        <figure class="rev">
+          <div class="stars" aria-label="5 de 5 estrelas">★★★★★</div>
+          <blockquote lang="en">“Car was perfect for our family of 5! Super clean and pick up/drop off went smoothly. Host was also super responsive.”</blockquote>
+          <p class="tr">Carro perfeito para nossa família de 5! Super limpo, e a retirada e a devolução foram tranquilas. O anfitrião também respondia super rápido.</p>
+          <figcaption class="who"><img class="av" src="avaliacoes/img/29643531_1740485895000.jpg" alt="" width="40" height="40" loading="lazy"><span>Lauren<small>25 fev 2025</small></span></figcaption>
+        </figure>
+        <figure class="rev">
+          <div class="stars" aria-label="5 de 5 estrelas">★★★★★</div>
+          <blockquote lang="en">“Excellent car, clean, new, everything working perfectly, Felipe was attentive, he sent all the instructions to pick up and return the car without any problems! I recommend it and I have rented it again”</blockquote>
+          <p class="tr">Carro excelente, limpo, novo, tudo funcionando perfeitamente. O Felipe foi atencioso e mandou todas as instruções para retirar e devolver o carro sem nenhum problema! Recomendo, e já aluguei de novo.</p>
+          <figcaption class="who"><img class="av" src="avaliacoes/img/37892169_1739124221000.jpg" alt="" width="40" height="40" loading="lazy"><span>Bruno<small>9 fev 2025</small></span></figcaption>
+        </figure>
+        <!-- REVIEWS:END -->
+      </div>
+      </div>
+      <div class="rev-more"><a class="btn btn-ghost" id="rev-all" href="avaliacoes/">Ver todas as avaliações</a></div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="duvidas">
+    <div class="wrap faq-grid">
+      <div class="section-head">
+        <span class="eyebrow">Dúvidas frequentes</span>
+        <h2>Tudo o que você precisa saber antes de alugar</h2>
+        <p>Não achou sua pergunta? <a class="js-wa" data-wa-src="faq" href="https://wa.me/17543493532" target="_blank" rel="noopener" style="color:var(--navy);font-weight:600">Chama no WhatsApp</a>.</p>
+      </div>
+      <div class="faq-list">
+        <details open>
+          <summary>O carro que eu escolher é o que eu recebo?</summary>
+          <p class="ans">Sim. Aqui você não aluga uma categoria, aluga o carro. O modelo que você reservar é exatamente o que vai estar te esperando, sem “ou similar”.</p>
+        </details>
+        <details>
+          <summary>Vocês aceitam CNH brasileira?</summary>
+          <p class="ans">Sim, aceitamos CNH brasileira.</p>
+        </details>
+        <details>
+          <summary>Qual a idade mínima pra alugar?</summary>
+          <p class="ans">A partir de 18 anos.</p>
+        </details>
+        <details>
+          <summary>Precisa deixar caução?</summary>
+          <p class="ans">Na maioria dos casos, não. Depende da opção de proteção (seguro) que você escolher. A gente explica cada opção no WhatsApp pra você decidir com tranquilidade.</p>
+        </details>
+        <details>
+          <summary>Como funciona o pedágio?</summary>
+          <p class="ans">Você usa as estradas normalmente durante a viagem. Os pedágios são cobrados depois que a viagem termina.</p>
+        </details>
+        <details>
+          <summary>Onde eu retiro o carro?</summary>
+          <p class="ans">Você escolhe: Aeroporto de Orlando (MCO) ou Aeroporto de Sanford (SFB).</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- FINAL CTA -->
+  <section class="final">
+    <div class="wrap">
+      <h2>Já sabe qual carro quer dirigir em Orlando?</h2>
+      <p>Chama a gente no WhatsApp com as suas datas. A resposta é rápida e em português.</p>
+      <div class="ctas">
+        <a class="btn btn-wa js-wa" data-wa-src="final" href="https://wa.me/17543493532" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>Falar no WhatsApp</a>
+        <a class="btn btn-ghost" href="#reservar">Preencher datas</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <img src="assets/logo-icom-orlando.png" alt="Icom Orlando" width="1774" height="887">
+    <div>WhatsApp: <a class="js-wa" data-wa-src="footer" href="https://wa.me/17543493532" target="_blank" rel="noopener">+1 (754) 349-3532</a></div>
+    <div>Instagram: <a href="https://www.instagram.com/icomorlando/" target="_blank" rel="noopener">@icomorlando</a></div>
+    <div>© 2026 Icom Orlando. Todos os direitos reservados.</div>
+  </div>
+</footer>
+
+<a class="fab js-wa" data-wa-src="flutuante" href="https://wa.me/17543493532" target="_blank" rel="noopener" aria-label="Falar no WhatsApp"><svg><use href="#i-wa"/></svg></a>
+
+<script src="app.js" defer></script>
+
+</body>
+</html>

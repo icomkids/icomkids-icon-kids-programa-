@@ -1,0 +1,7 @@
+node_modules/
+.env*
+*.log
+public/assets/fonts/
+public/assets/frota/
+public/assets/logo-icom-orlando.png
+public/avaliacoes/img/

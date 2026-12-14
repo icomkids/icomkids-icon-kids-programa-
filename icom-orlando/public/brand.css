@@ -1,0 +1,35 @@
+/* Icom Orlando: original page structure with the supplied brand palette. */
+:root {
+  --blue: #0744ad;
+  --blue-dark: #053787;
+  --blue-light: #4accf4;
+}
+header.top {
+  background: #fff;
+  border-bottom: 1px solid #e4eaf4;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+.top .wrap { height: 96px; }
+.top .logo { display: flex; align-items: center; flex: none; }
+.top .logo img { width: 174px; height: 87px; object-fit: contain; }
+.top nav a { color: #17345e; }
+.top nav a:hover { color: var(--blue); }
+#reservar, section[id] { scroll-margin-top: 108px; }
+footer { background: #fff; color: #34445e; border-top: 1px solid #e4eaf4; }
+footer img { width: 190px; height: 95px; object-fit: contain; }
+footer a { color: var(--blue); }
+.btn:focus-visible, a:focus-visible, summary:focus-visible, button:focus-visible {
+  outline: 3px solid #00b9e9;
+  outline-offset: 4px;
+}
+@media (max-width: 640px) {
+  .top .wrap { height: 84px; gap: 10px; }
+  .top .logo img { width: 142px; height: 71px; }
+  .top .btn { padding: 11px 14px; font-size: 13px; }
+  #reservar, section[id] { scroll-margin-top: 96px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; }
+}

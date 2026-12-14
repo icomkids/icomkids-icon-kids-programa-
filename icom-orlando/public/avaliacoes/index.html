@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<style>html,body,*{touch-action:manipulation}</style><!-- D491: sem zoom de dois toques, pinça continua -->
+<title>Avaliações | Icom Orlando</title>
+<meta name="description" content="Avaliações reais de clientes da operação parceira na Turo.">
+<link rel="canonical" href="https://icomorlando.com/avaliacoes/">
+<meta name="theme-color" content="#061126">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+
+<style>
+  @font-face { font-family: "Neue Montreal"; font-weight: 400; font-display: swap; src: url("../assets/fonts/NeueMontreal-Regular.ttf?v=2") format("truetype"); }
+  @font-face { font-family: "Neue Montreal"; font-weight: 500; font-display: swap; src: url("../assets/fonts/NeueMontreal-Medium.ttf?v=2") format("truetype"); }
+  @font-face { font-family: "Neue Montreal"; font-weight: 700; font-display: swap; src: url("../assets/fonts/NeueMontreal-Bold.ttf?v=2") format("truetype"); }
+  :root { --blue: #0744AD; --blue-dark: #053787; --yellow: #F5B500; --blue-light: #4ACCF4; --navy: #061126; --wa: #25D366; --white: #fff; --radius: 14px; --wrap: 1160px; }
+  *, *::before, *::after { box-sizing: border-box; }
+  body { margin: 0; background: var(--navy); color: var(--white); font-family: "Neue Montreal", system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 17px; line-height: 1.55; }
+  img { display: block; max-width: 100%; }
+  .wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 20px; }
+  header.top { position: sticky; top: 0; z-index: 10; background: rgba(6,17,38,.92); backdrop-filter: blur(10px); border-bottom: 1px solid rgba(255,255,255,.08); }
+  .top .wrap { display: flex; align-items: center; justify-content: space-between; height: 72px; gap: 20px; }
+  .top .logo img { height: 42px; width: auto; }
+  .btn { display: inline-flex; align-items: center; gap: 10px; border-radius: 999px; font-weight: 600; text-decoration: none; padding: 11px 18px; font-size: 15px; border: 0; cursor: pointer; font-family: inherit; }
+  .btn-wa { background: var(--wa); color: #0B2E17; }
+  .btn-wa:hover { background: #1EBE5A; }
+  .btn-blue { background: var(--blue); color: var(--white); }
+  .btn-blue:hover { background: var(--blue-dark); }
+  .head { padding: 64px 0 36px; }
+  .eyebrow { color: var(--blue-light); font-weight: 600; font-size: 14px; letter-spacing: .08em; text-transform: uppercase; }
+  h1 { font-size: clamp(32px, 5vw, 52px); line-height: 1.08; margin: 10px 0 14px; font-weight: 700; }
+  .head p { color: rgba(255,255,255,.7); margin: 0; max-width: 640px; }
+  .score { display: inline-flex; align-items: center; gap: 10px; margin-top: 22px; font-weight: 600; }
+  .score .stars { color: var(--yellow); letter-spacing: 2px; }
+  .grid { columns: 3 300px; column-gap: 20px; padding-bottom: 32px; }
+  .rev { break-inside: avoid; margin: 0 0 20px; background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.1); border-radius: var(--radius); padding: 22px; }
+  .rev .stars { color: var(--yellow); letter-spacing: 2px; margin-bottom: 10px; }
+  .rev blockquote { margin: 0 0 16px; font-size: 16px; line-height: 1.5; overflow-wrap: anywhere; }
+  .who { display: flex; align-items: center; gap: 12px; font-weight: 600; font-size: 15px; }
+  .who small { display: block; font-weight: 400; color: rgba(255,255,255,.55); font-size: 13px; }
+  .av { width: 44px; height: 44px; border-radius: 50%; flex: none; object-fit: cover; background: var(--blue); display: grid; place-items: center; font-weight: 700; }
+  .more { display: flex; justify-content: center; padding: 8px 0 72px; }
+  footer { background: #030A18; color: rgba(255,255,255,.6); padding: 32px 0; font-size: 14px; }
+  footer a { color: inherit; }
+  @media (max-width: 560px) { .top .btn span { display: none; } .head { padding-top: 40px; } }
+</style>
+<link rel="stylesheet" href="../brand.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a href="/" class="logo" aria-label="Icom Orlando — início"><img src="../assets/logo-icom-orlando.png" alt="Icom Orlando" width="1774" height="887"></a>
+    <a class="btn btn-wa" href="https://wa.me/17543493532" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.3-.5.1-1 .1-1.7-.1-.4-.1-.9-.3-1.5-.6-2.7-1.2-4.4-3.9-4.6-4.1-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.7 1.2 1.6 2 1.1 1 2 1.3 2.3 1.4.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg><span>Falar no WhatsApp</span></a>
+  </div>
+</header>
+<main class="wrap">
+  <section class="head">
+    <span class="eyebrow">Avaliações</span>
+    <h1>Quem alugou, recomenda</h1>
+    <p>Avaliações 5 estrelas reais, deixadas por clientes da operação parceira na Turo. Texto original, sem edição.</p>
+    <div class="score"><span class="stars" aria-hidden="true">★★★★★</span><span id="count"></span></div>
+  </section>
+  <section class="grid" id="grid" aria-live="polite"></section>
+  <div class="more"><button class="btn btn-blue" id="more" hidden>Ver mais avaliações</button></div>
+</main>
+<footer><div class="wrap">© 2026 Icom Orlando · <a href="/">Voltar ao site</a></div></footer>
+<script>
+(function () {
+  var PAGE = 24, shown = 0, list = [];
+  var grid = document.getElementById("grid"), more = document.getElementById("more");
+  var fmt = new Intl.DateTimeFormat("pt-BR", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  function card(r) {
+    var f = el("figure", "rev");
+    var s = el("div", "stars", "★★★★★"); s.setAttribute("aria-label", "5 de 5 estrelas"); f.appendChild(s);
+    var q = el("blockquote", null, "“" + r.review + "”"); q.lang = "en"; f.appendChild(q);
+    var who = el("figcaption", "who"), av;
+    if (r.thumb) { av = el("img", "av"); av.src = r.thumb; av.alt = ""; av.loading = "lazy"; av.width = av.height = 44; }
+    else { av = el("span", "av", r.name.charAt(0).toUpperCase()); }
+    who.appendChild(av);
+    var n = el("span", null, r.name); n.appendChild(el("small", null, fmt.format(new Date(r.date + "T00:00:00Z")).replace(".", "")));
+    who.appendChild(n); f.appendChild(who);
+    return f;
+  }
+  function render() {
+    list.slice(shown, shown + PAGE).forEach(function (r) { grid.appendChild(card(r)); });
+    shown = Math.min(shown + PAGE, list.length);
+    more.hidden = shown >= list.length;
+  }
+  more.addEventListener("click", render);
+  fetch("reviews.json?v=" + Date.now()).then(function (r) { return r.json(); }).then(function (d) {
+    list = d.reviews;
+    document.getElementById("count").textContent = d.count + " avaliações 5 estrelas";
+    render();
+  });
+})();
+</script>
+
+</body>
+</html>
