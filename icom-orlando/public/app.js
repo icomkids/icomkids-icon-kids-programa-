@@ -1,5 +1,7 @@
 (function () {
-  var WA = '17543493532';
+  var dataNode = document.getElementById('icom-site-data');
+  var siteData = dataNode && dataNode.textContent ? JSON.parse(dataNode.textContent) : {};
+  var WA = siteData.whatsapp || '17543493532';
 
   function waUrl(text) {
     return 'https://wa.me/' + WA + '?text=' + encodeURIComponent(text);
@@ -9,6 +11,10 @@
     var ev = { event: 'whatsapp_click', wa_source: src };
     for (var k in extra) ev[k] = extra[k];
     window.dataLayer.push(ev);
+    if (src === 'formulario' && window.IcomAnalytics) {
+      var selected = document.getElementById('f-carro').selectedOptions;
+      window.IcomAnalytics.click('whatsapp', selected && selected[0] ? selected[0].getAttribute('data-car-id') || '' : '');
+    }
   }
   function fmt(iso) {
     if (!iso) return '';

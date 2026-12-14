@@ -3,3 +3,7 @@ README.md
 node_modules
 .git
 .env*
+.data
+data
+*.sqlite*
+*.log

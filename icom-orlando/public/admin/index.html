@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Administração | Icom Orlando</title>
+<link rel="icon" href="/assets/favicon.svg">
+<link rel="stylesheet" href="/admin/admin.css">
+<script src="/admin/admin.js" defer>
+</script>
+</head>
+<body>
+<main id="access" class="access">
+<a class="back" href="/">← Voltar para o site</a>
+<section class="auth-card">
+<img class="logo" src="/assets/logo-icom-orlando.png" alt="Icom Orlando">
+<p class="eyebrow">ÁREA ADMINISTRATIVA</p>
+<h1 id="access-title">Bem-vindo de volta</h1>
+<p id="access-subtitle" class="muted">Digite sua senha para gerenciar o site.</p>
+<form id="login-form">
+<label for="login-password">Senha</label>
+<div class="password-wrap">
+<input id="login-password" type="password" autocomplete="current-password" required maxlength="128">
+<button type="button" class="reveal" data-reveal="login-password" aria-label="Mostrar senha" aria-pressed="false">◉</button>
+</div>
+<button class="primary" type="submit">Entrar</button>
+<button class="text-button" type="button" id="forgot">Esqueci minha senha</button>
+</form>
+<form id="setup-form" hidden>
+<div id="setup-code-panel">
+<button class="primary" type="button" id="setup-send-code">Enviar código de ativação</button>
+<label for="setup-code">Código recebido por e-mail</label>
+<input id="setup-code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6">
+</div>
+<label for="setup-password">Defina sua senha</label>
+<div class="password-wrap">
+<input id="setup-password" type="password" autocomplete="new-password" minlength="12" maxlength="128" required>
+<button type="button" class="reveal" data-reveal="setup-password" aria-label="Mostrar senha" aria-pressed="false">◉</button>
+</div>
+<label for="setup-confirm">Confirme a senha</label>
+<div class="password-wrap">
+<input id="setup-confirm" type="password" autocomplete="new-password" minlength="12" maxlength="128" required>
+<button type="button" class="reveal" data-reveal="setup-confirm" aria-label="Mostrar senha" aria-pressed="false">◉</button>
+</div>
+<p class="hint">Use pelo menos 12 caracteres. Uma frase longa é uma boa escolha.</p>
+<button class="primary" type="submit">Ativar meu acesso</button>
+</form>
+<section id="recovery-panel" hidden>
+<p class="muted">O código será enviado somente para o e-mail de recuperação cadastrado.</p>
+<button class="primary" type="button" id="send-code">Enviar código de recuperação</button>
+<form id="reset-form" hidden>
+<label for="recovery-code">Código recebido por e-mail</label>
+<input id="recovery-code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required>
+<label for="reset-password">Nova senha</label>
+<div class="password-wrap">
+<input id="reset-password" type="password" autocomplete="new-password" minlength="12" maxlength="128" required>
+<button type="button" class="reveal" data-reveal="reset-password" aria-label="Mostrar senha" aria-pressed="false">◉</button>
+</div>
+<label for="reset-confirm">Confirme a nova senha</label>
+<div class="password-wrap">
+<input id="reset-confirm" type="password" autocomplete="new-password" minlength="12" maxlength="128" required>
+<button type="button" class="reveal" data-reveal="reset-confirm" aria-label="Mostrar senha" aria-pressed="false">◉</button>
+</div>
+<button class="primary" type="submit">Salvar nova senha</button>
+</form>
+<button class="text-button" type="button" id="back-login">Voltar para entrar</button>
+</section>
+<p id="access-message" role="status" aria-live="polite">
+</p>
+</section>
+<p class="access-footer">Icom Orlando · Configurações do site</p>
+</main>
+<div id="dashboard" hidden>
+<aside class="sidebar">
+<a href="/" target="_blank" rel="noopener">
+<img class="logo" src="/assets/logo-icom-orlando.png" alt="Icom Orlando">
+</a>
+<span class="eyebrow">ADMINISTRAÇÃO</span>
+<nav aria-label="Configurações">
+<button type="button" data-tab="cars" class="selected">Carros da frota</button>
+<button type="button" data-tab="whatsapp">WhatsApp</button>
+<button type="button" data-tab="metrics">Visitas e cliques</button>
+</nav>
+<a class="view-site" href="/" target="_blank" rel="noopener">Abrir o site ↗</a>
+<button type="button" id="logout" class="text-button">Sair da conta</button>
+</aside>
+<main class="workspace">
+<header class="workspace-header">
+<div>
+<p class="eyebrow">SEU SITE, DO SEU JEITO</p>
+<h1 id="section-title">Carros da frota</h1>
+</div>
+<span id="save-status" role="status" aria-live="polite">
+</span>
+</header>
+<section id="tab-cars" class="tab-panel">
+<div class="section-actions">
+<p class="muted">Adicione fotos, altere descrições e escolha os carros que aparecem na página.</p>
+<button type="button" class="primary compact" id="add-car">+ Adicionar carro</button>
+</div>
+<div id="cars-list" class="cars-list">
+</div>
+<div class="save-bar">
+<span class="muted">As alterações entram no site depois de salvar.</span>
+<button class="primary compact" type="button" id="save-cars">Salvar frota</button>
+</div>
+</section>
+<section id="tab-whatsapp" class="tab-panel" hidden>
+<article class="panel narrow">
+<h2>Contato do WhatsApp</h2>
+<p class="muted">Este número será usado nos botões e nas consultas de reserva de toda a página.</p>
+<form id="whatsapp-form">
+<label for="whatsapp">Número com código do país e DDD</label>
+<input type="tel" id="whatsapp" placeholder="+1 754 349-3532" required maxlength="25">
+<p class="hint">Exemplo: +1 754 349-3532. Para o Brasil, comece com +55.</p>
+<button type="submit" class="primary compact">Salvar WhatsApp</button>
+</form>
+</article>
+</section>
+<section id="tab-metrics" class="tab-panel" hidden>
+<div class="section-actions">
+<p class="muted">Acompanhe o movimento do site e os contatos iniciados.</p>
+<label class="period">Período<select id="metrics-days">
+<option value="7">Últimos 7 dias</option>
+<option value="30" selected>Últimos 30 dias</option>
+<option value="90">Últimos 90 dias</option>
+</select>
+</label>
+</div>
+<div class="metric-grid">
+<article class="metric">
+<span>Visualizações</span>
+<strong id="metric-views">0</strong>
+</article>
+<article class="metric">
+<span>Visitantes</span>
+<strong id="metric-visitors">0</strong>
+</article>
+<article class="metric">
+<span>Cliques</span>
+<strong id="metric-clicks">0</strong>
+</article>
+<article class="metric">
+<span>Cliques no WhatsApp</span>
+<strong id="metric-whatsapp">0</strong>
+</article>
+</div>
+<article class="panel">
+<h2>Movimento por dia</h2>
+<div id="daily-chart" class="daily-chart" aria-label="Gráfico de visualizações diárias">
+</div>
+<div class="table-scroll">
+<table>
+<thead>
+<tr>
+<th>Data</th>
+<th>Visualizações</th>
+<th>Visitantes</th>
+<th>Cliques</th>
+</tr>
+</thead>
+<tbody id="daily-table">
+</tbody>
+</table>
+</div>
+</article>
+<article class="panel">
+<h2>Onde as pessoas clicam</h2>
+<div id="click-targets">
+</div>
+</article>
+<p class="hint">Visitantes são uma estimativa por navegador, sem nome ou e-mail. Os números começam a contar com a ativação deste recurso. O painel administrativo não entra na contagem. Horário de referência: Brasília.</p>
+</section>
+</main>
+</div>
+<dialog id="car-dialog">
+<form id="car-form">
+<header class="dialog-header">
+<h2 id="car-dialog-title">Editar carro</h2>
+<button type="button" class="icon-button" id="close-car" aria-label="Fechar">×</button>
+</header>
+<input type="hidden" id="car-id">
+<div class="photo-editor">
+<img id="car-preview" alt="Prévia da foto do carro">
+<label class="upload-button">Escolher foto<input type="file" id="car-photo" accept="image/jpeg,image/png,image/webp">
+</label>
+<span class="hint" id="upload-status">JPG, PNG ou WebP. Até 5 MB.</span>
+</div>
+<div class="form-grid">
+<div>
+<label for="car-name">Nome do carro</label>
+<input id="car-name" maxlength="100" required placeholder="Ex.: Toyota RAV4">
+</div>
+<div>
+<label for="car-category">Categoria</label>
+<input id="car-category" maxlength="70" placeholder="Ex.: SUV compacto">
+</div>
+<div>
+<label for="car-badge">Destaque</label>
+<input id="car-badge" maxlength="35" placeholder="Ex.: Família">
+</div>
+<div>
+<label for="car-enabled">Exibir na página</label>
+<select id="car-enabled">
+<option value="true">Sim, publicar carro</option>
+<option value="false">Não, manter oculto</option>
+</select>
+</div>
+</div>
+<label for="car-description">Descrição</label>
+<textarea id="car-description" rows="4" maxlength="1500" required>
+</textarea>
+<label for="car-specs">Características</label>
+<textarea id="car-specs" rows="3" placeholder="Uma por linha. Ex.:&#10;5 lugares&#10;Automático&#10;Econômico">
+</textarea>
+<p class="hint">Até 6 características curtas, uma por linha.</p>
+<p id="car-message" role="status">
+</p>
+<footer class="dialog-footer">
+<button type="button" class="secondary" id="cancel-car">Cancelar</button>
+<button type="submit" class="primary compact">Aplicar ao carro</button>
+</footer>
+</form>
+</dialog>
+</body>
+</html>

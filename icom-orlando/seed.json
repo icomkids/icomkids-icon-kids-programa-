@@ -1,0 +1,103 @@
+{
+  "whatsapp": "17543493532",
+  "cars": [
+    {
+      "id": "escalade",
+      "name": "Cadillac Escalade",
+      "category": "SUV grande de luxo",
+      "badge": "Luxo",
+      "description": "Espaço de sobra, conforto de primeira e presença. Perfeito pra família grande, grupo ou pra chegar com estilo.",
+      "specs": [
+        "3 fileiras",
+        "Automático",
+        "Muito porta-malas"
+      ],
+      "photo": "/assets/frota/escalade.jpg",
+      "enabled": true
+    },
+    {
+      "id": "sorento",
+      "name": "Kia Sorento",
+      "category": "SUV",
+      "badge": "Família",
+      "description": "Espaço e conforto pra família, com altura de SUV pra embarcar e guardar as malas. Ótimo pra parques e pra pegar a estrada na Flórida.",
+      "specs": [
+        "3 fileiras no 2026",
+        "Automático",
+        "Vários anos"
+      ],
+      "photo": "/assets/frota/sorento.jpg",
+      "enabled": true
+    },
+    {
+      "id": "voyager",
+      "name": "Chrysler Voyager",
+      "category": "Minivan",
+      "badge": "Família",
+      "description": "Portas laterais deslizantes, embarque fácil pra criança e carrinho, e espaço pra família toda. Feita pra quem vem pros parques.",
+      "specs": [
+        "3 fileiras",
+        "Automático",
+        "Portas deslizantes"
+      ],
+      "photo": "/assets/frota/voyager.jpg",
+      "enabled": true
+    },
+    {
+      "id": "rav4",
+      "name": "Toyota RAV4",
+      "category": "SUV compacto",
+      "badge": "Versátil",
+      "description": "Posição alta de dirigir e bom espaço pra malas, sem ser grande demais pra estacionar. Boa escolha pra casal ou família pequena.",
+      "specs": [
+        "5 lugares",
+        "Automático",
+        "Fácil de estacionar"
+      ],
+      "photo": "/assets/frota/rav4.jpg",
+      "enabled": true
+    },
+    {
+      "id": "sentra",
+      "name": "Nissan Sentra",
+      "category": "Sedan",
+      "badge": "Econômico",
+      "description": "Confortável, econômico e fácil de dirigir e estacionar. Ideal pra casal, viagem a trabalho ou quem quer gastar pouco com combustível.",
+      "specs": [
+        "5 lugares",
+        "Automático",
+        "Econômico"
+      ],
+      "photo": "/assets/frota/sentra.jpg",
+      "enabled": true
+    },
+    {
+      "id": "versa",
+      "name": "Nissan Versa",
+      "category": "Sedan compacto",
+      "badge": "Econômico",
+      "description": "Pequeno por fora e prático no dia a dia. Bom pra quem quer rodar por Orlando gastando pouco com combustível.",
+      "specs": [
+        "5 lugares",
+        "Automático",
+        "Compacto"
+      ],
+      "photo": "/assets/frota/versa.jpg",
+      "enabled": true
+    },
+    {
+      "id": "focus",
+      "name": "Ford Focus",
+      "category": "Sedan",
+      "badge": "Econômico",
+      "description": "Sedan simples e fácil de dirigir, com bom equilíbrio entre conforto e economia. Bom pra casal ou viagem a trabalho.",
+      "specs": [
+        "5 lugares",
+        "Automático",
+        "Econômico"
+      ],
+      "photo": "/assets/frota/focus.jpg",
+      "enabled": true
+    }
+  ]
+}

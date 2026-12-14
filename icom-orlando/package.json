@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "start": "node server.mjs",
-    "test": "node tests/site.test.mjs"
+    "test": "node tests/site.test.mjs && node tests/admin.test.mjs"
   },
-  "engines": { "node": ">=22" }
+  "engines": { "node": ">=22.13" }
 }
