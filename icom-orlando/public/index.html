@@ -108,7 +108,9 @@
     color: var(--white); padding: 72px 0 96px; overflow: hidden;
   }
   .hero .wrap { display: grid; grid-template-columns: 1.1fr .9fr; gap: 56px; align-items: center; }
-  .hero h1 { font-size: clamp(38px, 5.6vw, 64px); }
+  .hero h1 { font-size: clamp(34px, 3.8vw, 48px); line-height: 1.14; text-wrap: balance; }
+  .hero h1 .benefits { display: block; margin-bottom: 18px; font-size: clamp(20px, 2.1vw, 26px); line-height: 1.45; font-weight: 600; letter-spacing: -0.01em; }
+  .hero h1 .hl { display: block; }
   .hero .hl, .hero .eyebrow, .reviews .eyebrow, .final .eyebrow { color: var(--blue-light); }
   .hero .perks svg { color: var(--yellow) !important; }
   .hero h1 .strike { position: relative; color: rgba(255,255,255,.55); white-space: nowrap; }
@@ -116,7 +118,7 @@
     content: ""; position: absolute; left: -2%; right: -2%; top: 54%; height: 5px;
     background: var(--yellow); border-radius: 3px; transform: rotate(-3deg);
   }
-  .hero .lead { font-size: 19px; color: rgba(255,255,255,.8); margin: 22px 0 32px; max-width: 540px; }
+  .hero .lead { font-size: 18px; line-height: 1.65; color: rgba(255,255,255,.8); margin: 20px 0 28px; max-width: 540px; }
   .hero .ctas { display: flex; flex-wrap: wrap; gap: 12px; }
   .hero .perks { list-style: none; padding: 0; margin: 36px 0 0; display: flex; flex-wrap: wrap; gap: 10px 22px; }
   .hero .perks li { display: flex; align-items: center; gap: 8px; font-size: 15px; color: rgba(255,255,255,.85); }
@@ -347,7 +349,7 @@
     <div class="wrap">
       <div>
         <span class="eyebrow">Aluguel de carros · Aeroportos MCO e Sanford</span>
-        <h1>Sem filas. Sem papelada. Sem cartão ou CNH física!!<br><span class="hl">Seu carro pronto em Orlando sem caução*</span></h1>
+        <h1><span class="benefits">Sem filas. Sem papelada.<br>Sem cartão ou CNH física!!</span><span class="hl">Seu carro pronto em Orlando sem caução*</span></h1>
         <p class="lead">A maneira mais fácil e rápida de alugar um carro nos EUA. Tudo resolvido em poucos cliques de forma simples, transparente e com entrega na hora e no local que você marcar.</p>
         <div class="ctas">
           <a class="btn btn-blue" href="#reservar">Consultar disponibilidade</a>
